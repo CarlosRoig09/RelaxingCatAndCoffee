@@ -18,7 +18,7 @@ MonoBehaviour:
   NegativePuntuation: -10
   EnergyLose: -40
   BaseMaxSppeedY: 0
-  MaxSpeedX: 5
+  MaxSpeedX: 2
   MaxSpeedY: -1
   BaseMaxSpeedY: -1
   SpawnPercentage: 20

@@ -4,6 +4,7 @@ public  abstract class ModificableValue : MonoBehaviour
 {
     public int Value { get=> modValue; set=> modValue = value; }
     protected int modValue;
+    public int StartValue { get => startValue; }
     [SerializeField]
     protected int startValue = 0;
 

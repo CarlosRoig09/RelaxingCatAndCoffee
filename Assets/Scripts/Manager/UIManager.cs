@@ -174,6 +174,7 @@ public class UIManager : MonoBehaviour
 
     public void ResumeButton()
     {
+        ClickButton(EnumLibrary.ButtonType.Esc, false);
         LevelManager.Instance.ResumeGame();
     }
 

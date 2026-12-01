@@ -9,7 +9,6 @@ public class SpawnerBehaivour : MonoBehaviour
 {
     [SerializeField]
     private GameObject[] _spawnPoints;
-    private float _time;
     private float _maxTime;
 
     [SerializeField]
@@ -19,10 +18,18 @@ public class SpawnerBehaivour : MonoBehaviour
     private float maxSpawnTime = 5f;
     [SerializeField]
     private float maxExtraSpeedY = 0.5f;
+    private float _startSpecialBlossomSpawnRate;
+    [SerializeField]
+    private float specialBlossomSpawnRateMod = 10f;
+    [SerializeField]
+    private ObjectPoolSO specialBlossomPool;
+    [SerializeField]
+    private float randomTimeDelay = 0.5f;
     // Start is called before the first frame update
     void Start()
     {
         _maxTime = 0;
+        _startSpecialBlossomSpawnRate = specialBlossomPool.spawnRate;
     }
 
     // Update is called once per frame
@@ -39,13 +46,16 @@ public class SpawnerBehaivour : MonoBehaviour
     }
     private void SpawnBlossom()
     {
-       BlossomBehaivour blossomBehaivour = ObjectPoolManager.Instance.GiveAPooledObjectFromARandomList<BlossomBehaivour>(RandomSpawnPosition());
-    if (blossomBehaivour == null)
-        return;
+        BlossomBehaivour blossomBehaivour = ObjectPoolManager.Instance.GiveAPooledObjectFromARandomList<BlossomBehaivour>(RandomSpawnPosition());
+        if (blossomBehaivour == null)
+            return;
         float puntuationEvaluate = LevelManager.Instance.CurrentPuntuationCurve();
         blossomBehaivour.MaxSpeedY = blossomBehaivour.BaseSpeedY - (maxExtraSpeedY - maxExtraSpeedY * puntuationEvaluate);
+        specialBlossomPool.spawnRate = _startSpecialBlossomSpawnRate + (specialBlossomSpawnRateMod - specialBlossomSpawnRateMod * puntuationEvaluate);
+
         _maxTime = maxSpawnTime * puntuationEvaluate;
-        Debug.Log("Max Time: " + _maxTime);
+        _maxTime += Random.Range(-randomTimeDelay, randomTimeDelay);
+        Debug.Log("Max Time: " + _maxTime + " PuntuationEvaluate : " + puntuationEvaluate);
     }
 
     private Vector2? RandomSpawnPosition()
@@ -53,20 +63,8 @@ public class SpawnerBehaivour : MonoBehaviour
         return new Vector3(Random.Range(_spawnPoints[0].transform.position.x, _spawnPoints[1].transform.position.x), _spawnPoints[0].transform.position.y);
     }
 
-    //public void SpeedUp()
-    //{
-    //    foreach (var blossom in blossoms)
-    //    {
-    //        blossom.MaxSpeedY -= speedUpY;
-    //    }
-    //}
-
-
-    //public void RecoverBaseSpeed()
-    //{
-    //    foreach (var blossom in blossoms)
-    //    {
-    //        blossom.MaxSpeedY = blossom.BaseMaxSpeedY;
-    //    }
-    //}
+    private void OnDisable()
+    {
+        specialBlossomPool.spawnRate = _startSpecialBlossomSpawnRate;
+    }
 }

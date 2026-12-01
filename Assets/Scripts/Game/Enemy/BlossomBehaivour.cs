@@ -34,6 +34,8 @@ public class BlossomBehaivour : MonoBehaviour, IPooledObject, IPausable
     private float _timeStoped;
     private float[] _parabolaEquation;
 
+    private TimerSystem.Timer stopVerticallityTimer = null;
+
     private const float CHANGE_LAYER_TIME = 0.5f;
     // Start is called before the first frame update
     public void InitializeValues()
@@ -87,7 +89,7 @@ public class BlossomBehaivour : MonoBehaviour, IPooledObject, IPausable
         Vector3 initialVelocity = _rb2D.linearVelocity;
         float lerpSumXTime = Time.deltaTime / _timeStoped;
         float lerpValue = 0;
-        TimerManager.Instance.CreateTimer(_timeStoped, onTimerUpdate:(float time)=> 
+      stopVerticallityTimer =  TimerManager.Instance.CreateTimer(_timeStoped, onTimerUpdate:(float time)=> 
         {
            lerpValue += lerpSumXTime;
           _rb2D.linearVelocity = Vector2.Lerp(initialVelocity,velocityDuringTimePause, lerpValue);
@@ -104,8 +106,10 @@ public class BlossomBehaivour : MonoBehaviour, IPooledObject, IPausable
         float speedY = _rb2D.linearVelocity.y;
         _stop = true;
         _rb2D.linearVelocity = new Vector2(0, 0);
+        stopVerticallityTimer.PauseTimer();
         TimerManager.Instance.CreateTimer(time, onTimerComplete: () => 
         {
+            stopVerticallityTimer.ResumeTimer();
            _rb2D.linearVelocity = new Vector2(speedX, speedY);
            _stop = false;
         });

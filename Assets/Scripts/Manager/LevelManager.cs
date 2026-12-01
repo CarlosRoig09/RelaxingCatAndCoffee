@@ -17,12 +17,12 @@ public class LevelManager : MonoBehaviour, IWaitTheEvent
     private int _maxEnergyValue;
     private static LevelManager _instance;
     private CatAnimationController _catAnimationController;
-    private SpawnerBehaivour _spawnerBehaivour;
+    [SerializeField]
+    private AnimationCurve _energyDifficultDecrease;
     [SerializeField]
     private int maxPuntuationReference = 1000;
     [SerializeField]
     private AnimationCurve _puntuationCurve;
- 
     [SerializeField]
     private GameObject _coffeeBean;
 
@@ -61,7 +61,6 @@ public class LevelManager : MonoBehaviour, IWaitTheEvent
         UIManager.Instance.ModifyPunHUD(_punC.Value);
         UIManager.Instance.ModifyEnergyHUD(_enC.Value);
         GameManager.Instance.SubscribeEvent(this);
-        _spawnerBehaivour = GameObject.Find("Spawner").GetComponent<SpawnerBehaivour>();
     }
 
     void OnEnable()
@@ -146,7 +145,10 @@ public class LevelManager : MonoBehaviour, IWaitTheEvent
 
     public float CurrentPuntuationCurve()
     {
-        return _puntuationCurve.Evaluate(_punC.Value / maxPuntuationReference);
+        float energyToMaxEnergyeToEvaluate = (float)_enC.Value/(float)_enC.StartValue;
+        float energyInfluence = _energyDifficultDecrease.Evaluate(energyToMaxEnergyeToEvaluate);
+        float puntuationToMaxPuntuationToEvaluate = (float)_punC.Value/(float)maxPuntuationReference;
+        return _puntuationCurve.Evaluate(puntuationToMaxPuntuationToEvaluate) * energyInfluence;
     }
 
     public void ModifyEnergy(int modEn)
