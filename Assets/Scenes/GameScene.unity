@@ -1006,6 +1006,7 @@ MonoBehaviour:
   maxExtraSpeedY: 0.5
   specialBlossomSpawnRateMod: 15
   specialBlossomPool: {fileID: 11400000, guid: e06753d9ad52bc040a49c66b2d42497a, type: 2}
+  randomTimeDelay: 1.5
 --- !u!1 &221096940
 GameObject:
   m_ObjectHideFlags: 0
