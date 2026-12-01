@@ -25,6 +25,7 @@ public class SpawnerBehaivour : MonoBehaviour
     private ObjectPoolSO specialBlossomPool;
     [SerializeField]
     private float randomTimeDelay = 0.5f;
+    private const float MIN_POSIBLE_TIME = 1f;
     // Start is called before the first frame update
     void Start()
     {
@@ -55,6 +56,7 @@ public class SpawnerBehaivour : MonoBehaviour
 
         _maxTime = maxSpawnTime * puntuationEvaluate;
         _maxTime += Random.Range(-randomTimeDelay, randomTimeDelay);
+        _maxTime = Mathf.Clamp(_maxTime, MIN_POSIBLE_TIME, maxSpawnTime);
         Debug.Log("Max Time: " + _maxTime + " PuntuationEvaluate : " + puntuationEvaluate);
     }
 

@@ -27,8 +27,6 @@ public class LevelManager : MonoBehaviour, IWaitTheEvent
     private GameObject _coffeeBean;
 
     private bool _isPaused = false;
-
-    private const float MIN_MODIFICABLE_INFLUNCE = 0.1f;
     public static LevelManager Instance
     {
         get
@@ -151,7 +149,7 @@ public class LevelManager : MonoBehaviour, IWaitTheEvent
         float energyInfluence = _energyDifficultDecrease.Evaluate(energyToMaxEnergyeToEvaluate);
         float puntuationToMaxPuntuationToEvaluate = (float)_punC.Value/(float)maxPuntuationReference;
         float puntuationAndEnergyDifficultyInfluence = _puntuationCurve.Evaluate(puntuationToMaxPuntuationToEvaluate) * energyInfluence;
-        return puntuationAndEnergyDifficultyInfluence < MIN_MODIFICABLE_INFLUNCE ? MIN_MODIFICABLE_INFLUNCE : puntuationAndEnergyDifficultyInfluence;
+        return puntuationAndEnergyDifficultyInfluence;
     }
 
     public int CurrentPuntuation()
