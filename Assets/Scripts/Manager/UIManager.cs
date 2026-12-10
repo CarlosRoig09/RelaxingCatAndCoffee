@@ -24,7 +24,7 @@ public class UIManager : MonoBehaviour
     private bool _firstTime;
     private GameObject _pauseMenu;
     private GameObject _settingPopUp;
-    private GameObject _tutorialPanel;
+    private GameObject _difficultyPopUp;
     private void Awake()
     {
         if (_instance != null)
@@ -72,9 +72,9 @@ public class UIManager : MonoBehaviour
         _settingPopUp.SetActive(true);
     }
 
-    public void ShowTutorislPopUp()
+    public void ShowDifficultyPanel()
     {
-
+        _difficultyPopUp.SetActive(true);
     }
 
     public void ModifyPunHUD(int puntuation)
@@ -159,12 +159,18 @@ public class UIManager : MonoBehaviour
 
     public void MenuButton()
     {
-        GameManager.Instance.LoadScene(EnumLibrary.Scene.GameMenu);
+        GameManager.Instance.LoadScene(EnumLibrary.Scene.GameMenu,string.Empty);
     }
 
-    public void GameButton()
+    public void GameButton(string difficulty)
     {
-        GameManager.Instance.LoadScene(EnumLibrary.Scene.GameScreen);
+        GameManager.Instance.LoadScene(EnumLibrary.Scene.GameScreen,difficulty);
+    }
+
+    public void RetryButton()
+    {
+        string difficulty = PlayerPrefs.GetString("Difficulty");
+        GameManager.Instance.LoadScene(EnumLibrary.Scene.GameScreen, difficulty);
     }
 
     public void PauseButton()

@@ -22,10 +22,10 @@ public class CatBehaivour : MonoBehaviour, IHaveTheEvent
     private SpriteRenderer _catSpriteRenderer;
 
     [Header("CatAttack")]
-
     [SerializeField]
     private CatForce _catAttack;
-
+    [SerializeField]
+    private Transform spawnPoint;
     [SerializeField]
     private float _amountToScaleX;
     [SerializeField]
@@ -133,6 +133,7 @@ public class CatBehaivour : MonoBehaviour, IHaveTheEvent
             _catAttack.MediumStrenght = _mediumStrenght;
             _catAttack.BeforeMinStrenght = _beforeMinStrenght;
             _catAttack.MaxForce = _maxForce;
+            _catAttack.transform.position = spawnPoint.position;
             _catAttack.StartExpand();
         }
     }

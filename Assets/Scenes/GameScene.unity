@@ -1485,7 +1485,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 391506833}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1937810442712957929}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: MenuButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &391506833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3019,7 +3031,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 731626494}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1937810442712957929}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: ResumeButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &731626494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4479,7 +4503,7 @@ Transform:
   m_GameObject: {fileID: 1140141286}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.002, y: 0.041, z: 0}
+  m_LocalPosition: {x: 0.002, y: 0.1227, z: 0}
   m_LocalScale: {x: 0.03627589, y: 0.05845481, z: 0.11612}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6494,6 +6518,7 @@ MonoBehaviour:
   _speed: 5
   _reduceSpeedValue: 0.9
   _catAttack: {fileID: 1671724072}
+  spawnPoint: {fileID: 1140141287}
   _amountToScaleX: 1
   _amountToScaleY: 0.6
   _maxScaleX: 15.36
@@ -6870,11 +6895,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3292941501046659940, guid: b7fcd7ad15294b340a528a435e39568d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.01
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3292941501046659940, guid: b7fcd7ad15294b340a528a435e39568d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.53
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3292941501046659940, guid: b7fcd7ad15294b340a528a435e39568d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -9781,6 +9806,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6eaf3be6caa0dbd4d848c7bd2c3a8823, type: 3}
+--- !u!114 &1937810442712957929 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1937810443505376989, guid: 6eaf3be6caa0dbd4d848c7bd2c3a8823, type: 3}
+  m_PrefabInstance: {fileID: 1937810442712957928}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47193c39e7617804f88fbdf234724645, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2070571472693240336
 PrefabInstance:
   m_ObjectHideFlags: 0

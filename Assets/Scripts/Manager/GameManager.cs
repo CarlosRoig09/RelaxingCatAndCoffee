@@ -50,63 +50,9 @@ public class GameManager : MonoBehaviour
         _calledStartGame = false;
         _menuActions = false;
         _gameOverActions = false;
+        PlayerPrefs.SetString("Difficulty", "Normal");
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        ChangeBetweenScene();
-        if (_scene == EnumLibrary.Scene.GameScreen)
-        {
-           if (!_calledStartGame)
-           {
-                GameObject.Find("Continue").GetComponent<Button>().onClick.AddListener(UIManager.Instance.ResumeButton);
-                GameObject.Find("ReturnToMenu").GetComponent<Button>().onClick.AddListener(UIManager.Instance.MenuButton);
-                _calledStartGame = true;
-                OnStartGame();
-           }
-        }
-        else if (_scene== EnumLibrary.Scene.GameOverScreen)
-        {
-            if (!_gameOverActions)
-            {
-                _gameOverActions = true;
-                GameObject.Find("Retry").GetComponent<Button>().onClick.AddListener(UIManager.Instance.GameButton);
-                GameObject.Find("Menu").GetComponent<Button>().onClick.AddListener(UIManager.Instance.MenuButton);
-                UIManager.Instance.ShowPuntuationGameOver(_puntuation);
-            }
-        }
-        else if (_scene == EnumLibrary.Scene.GameMenu)
-        {
-            if (!_menuActions)
-            {
-                _menuActions = true;
-                GameObject.Find("Escape").GetComponent<Button>().onClick.AddListener(UIManager.Instance.HideSettingsPopUp);
-                UIManager.Instance.HideSettingsPopUp();
-                GameObject.Find("Game").GetComponent<Button>().onClick.AddListener(UIManager.Instance.GameButton);
-                GameObject.Find("Exit").GetComponent<Button>().onClick.AddListener(UIManager.Instance.ExitGame);
-                GameObject.Find("Settings").GetComponent<Button>().onClick.AddListener(UIManager.Instance.ShowSettingsPopUp);
-            }
-        }
-    }
-    void ChangeBetweenScene()
-    {
-        switch (SceneManager.GetActiveScene().name)
-        {
-            case "GameScene":
-            case "demo":
-                _scene = EnumLibrary.Scene.GameScreen;
-                break;
-            case "Menu":
-                _scene = EnumLibrary.Scene.GameMenu;
-                break;
-            case "GameOver":
-                _scene= EnumLibrary.Scene.GameOverScreen;
-                break;
-            default:
-                break;
-        }
-    }
+   
     public void SubscribeEvent(IWaitTheEvent waitTheEvent)
     {
         IHaveTheEvent[] eventors = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.InstanceID).OfType<IHaveTheEvent>().ToArray();
@@ -142,7 +88,7 @@ public class GameManager : MonoBehaviour
         _puntuation = GameObjectLibrary.Instance.PuntuationControllerScript.Value;
     }
 
-    public void LoadScene(EnumLibrary.Scene escena)
+    public void LoadScene(EnumLibrary.Scene escena,string difficulty = "")
     {
         if (SceneManager.GetActiveScene().name == "GameScene")
         {
@@ -151,10 +97,12 @@ public class GameManager : MonoBehaviour
         switch (escena)
         {
             case EnumLibrary.Scene.GameScreen:
+
                 _calledStartGame = false;
                 _puntuation = 0;
                 AudioManager.instance.Stop("MenuTheme");
                 AudioManager.instance.Play("Theme");
+                PlayerPrefs.SetString("Difficulty", difficulty);
                 SceneManager.LoadScene("GameScene");
                 break;
             case EnumLibrary.Scene.GameMenu:
