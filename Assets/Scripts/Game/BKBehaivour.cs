@@ -5,7 +5,7 @@ using personalLibrary;
 using Interfaces;
 using Utilities;
 
-public class BKBehaivour : MonoBehaviour, IWaitTheEvent, IHaveTheEvent
+public class BKBehaivour : GameBehaviour, IWaitTheEvent, IHaveTheEvent
 {
     [SerializeField]
     private int _id;
@@ -27,26 +27,20 @@ public class BKBehaivour : MonoBehaviour, IWaitTheEvent, IHaveTheEvent
     [SerializeField]
     private int obtainedCoffeePuntuation = 20;
 
-    public EnumLibrary.TypeOfEvent Type => EnumLibrary.TypeOfEvent.StopCofeeProduction;
+    public EnumLibrary.TypeOfEvent EventType => EnumLibrary.TypeOfEvent.StopCofeeProduction;
 
     EnumLibrary.TypeOfEvent IHaveTheEvent.Type { get => EnumLibrary.TypeOfEvent.AddACofee; set => throw new System.NotImplementedException(); }
 
     // Start is called before the first frame update
-    void Start()
+
+    protected override void StartBehaviour()
     {
-        cofeeCount= 0;
-        countCofee= true;
+        cofeeCount = 0;
+        countCofee = true;
         GameManager.Instance.SubscribeEvent(this);
         _spritecount = 0;
         _spriteRenderer = GetComponent<SpriteRenderer>();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if(collision.TryGetComponent(out BlossomBehaivour blossomBehaivour))

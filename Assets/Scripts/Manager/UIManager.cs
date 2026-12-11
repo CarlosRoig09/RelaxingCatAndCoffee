@@ -3,20 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIManager : MonoBehaviour
+public class UIManager : AbstractSingleton<UIManager>
 {
-    private static UIManager _instance;
-    public static UIManager Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                Debug.LogError("UI Manager is NULL");
-            }
-            return _instance;
-        }
-    }
     private GameObject[] _coffees;
     public GameObject[] Cofees { get => _coffees; }
     private int _cofeesCount;
@@ -25,22 +13,13 @@ public class UIManager : MonoBehaviour
     private GameObject _pauseMenu;
     private GameObject _settingPopUp;
     private GameObject _difficultyPopUp;
-    private void Awake()
-    {
-        if (_instance != null)
-            Destroy(gameObject);
-        else
-        {
-            DontDestroyOnLoad(gameObject);
-            _instance = this;
-        }
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
-        GameManager.Instance.OnStartGame += OnStartGame;
-    }
 
+    // Start is called before the first frame update
+    protected override void StartBehaviour()
+    {
+        //Know in wich scene it is
+        OnStartGame();
+    }   
     void OnStartGame()
     {
         _coffees = new GameObject[GameObjectLibrary.Instance.CofeePanel.transform.childCount];

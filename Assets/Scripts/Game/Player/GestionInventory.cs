@@ -4,12 +4,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GestionInventory : MonoBehaviour, IWaitTheEvent, IHaveTheEvent
+public class GestionInventory : GameBehaviour, IWaitTheEvent, IHaveTheEvent
 {
     [SerializeField]
     private Inventory _inventory;
     private Inventory _cloneInventory;
-    public EnumLibrary.TypeOfEvent Type => EnumLibrary.TypeOfEvent.AddACofee;
+    public EnumLibrary.TypeOfEvent EventType => EnumLibrary.TypeOfEvent.AddACofee;
 
     EnumLibrary.TypeOfEvent IHaveTheEvent.Type { get => EnumLibrary.TypeOfEvent.StopCofeeProduction; set => throw new System.NotImplementedException(); }
 
@@ -21,17 +21,11 @@ public class GestionInventory : MonoBehaviour, IWaitTheEvent, IHaveTheEvent
     }
 
     // Start is called before the first frame update
-    void Start()
+    protected override void StartBehaviour()
     {
-         _cloneInventory = Instantiate(_inventory);
+        _cloneInventory = Instantiate(_inventory);
         _cloneInventory.Cofees = new Queue<CofeeData>();
         GameManager.Instance.SubscribeEvent(this);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     private void AddCofee(CofeeData cofeeData)

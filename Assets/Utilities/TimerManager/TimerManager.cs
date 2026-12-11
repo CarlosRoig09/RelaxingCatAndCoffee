@@ -10,9 +10,9 @@ public class TimerManager : AbstractSingleton<TimerManager>, IPausable
     private List<Timer> _timersToRemove = new List<Timer>();
     private List<Timer>  _timersToResume = new List<Timer>();
     private bool _paused = false;
-    protected override void Start()
+    protected override void StartBehaviour()
     {
-       base.Start();
+       base.StartBehaviour();
        PauseManager.Instance.RegisterPausable(this);
     }
 
@@ -21,11 +21,11 @@ public class TimerManager : AbstractSingleton<TimerManager>, IPausable
        PauseManager.Instance?.UnregisterPausable(this);
     }
     // Update is called once per frame
-    void Update()
+    protected override void UpdateBehaviour(float time)
     {
         if (_paused)
             return;
-        UpdateTimers(Time.deltaTime);
+        UpdateTimers(time);
     }
 
     public Timer CreateTimer(float time, bool startOnCreate = true, bool isPausable = true, TimerType timerType = TimerType.Descend, Action onTimerStart = null, Action<float> onTimerUpdate = null, Action onTimerComplete = null)

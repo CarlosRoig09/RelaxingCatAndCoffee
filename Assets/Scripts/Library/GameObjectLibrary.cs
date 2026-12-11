@@ -2,21 +2,10 @@ using UnityEngine;
 using UnityEngine.UI;
 namespace personalLibrary
 {
-    public class GameObjectLibrary : MonoBehaviour
+    public class GameObjectLibrary : AbstractSingleton<GameObjectLibrary>
     {
         private static GameObjectLibrary _instance;
 
-        public static GameObjectLibrary Instance
-        {
-            get
-            {
-                if(_instance==null)
-                {
-                    Debug.Log("GameObjectLibrary is NULL");
-                }
-                return _instance;
-            }
-        }
         public  GameObject Cat { get; private set; }
         public  CatBehaivour CatBehaivourScript {get; private set;}
         public CatAnimationController CatAnimationControllerScript { get; private set;}
@@ -36,8 +25,9 @@ namespace personalLibrary
         public GameObject[] ShiftButton { get; private set; }
         public GameObject[] EscButton { get; private set; }
         public InputController InputManager { get; private set; }
-        private void Awake()
+        protected override void AwakeBehaviour()
         {
+            base.AwakeBehaviour();
             if (_instance != null)
                 Destroy(gameObject);
             else

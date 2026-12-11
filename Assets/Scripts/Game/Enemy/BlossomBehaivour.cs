@@ -1,4 +1,5 @@
 using personalLibrary;
+using System;
 using System.Collections;
 using TimerSystem;
 using Unity.VisualScripting;
@@ -6,7 +7,7 @@ using UnityEngine;
 using Utilities;
 using Utilities.Managers.PauseSystem;
 
-public class BlossomBehaivour : MonoBehaviour, IPooledObject, IPausable
+public class BlossomBehaivour : GameBehaviour, IPooledObject, IPausable
 {
     [SerializeField]
     private BlossomData _blossomData;
@@ -26,7 +27,7 @@ public class BlossomBehaivour : MonoBehaviour, IPooledObject, IPausable
     public bool InitValues => true;
 
     private int _sentido;
-    private bool _stop;
+    private bool _stop = false;
     private bool _paused = false;
     [SerializeField]
     private float _elevation;
@@ -37,26 +38,27 @@ public class BlossomBehaivour : MonoBehaviour, IPooledObject, IPausable
     private TimerSystem.Timer stopVerticallityTimer = null;
 
     private const float CHANGE_LAYER_TIME = 0.5f;
-    // Start is called before the first frame update
     public void InitializeValues()
     {
         PauseManager.Instance.RegisterPausable(this);
         _rb2D = GetComponent<Rigidbody2D>();
         _maxSpeedY = BlossomData.MaxSpeedY;
         _baseSpeedY = _maxSpeedY;
+        RegisterOnGameBehaviourController();
     }
     // Update is called once per frame
-    void Update()
+    protected override void UpdateBehaviour(float deltaTime)
     {
-        if (!_stop&&!_paused)
+        base.UpdateBehaviour(deltaTime);
+        if (!_stop && !_paused)
         {
-            Movement();
+            Movement(deltaTime);
         }
     }
 
-    private void Movement()
+    private void Movement(float deltaTime)
     {
-        _rb2D.linearVelocity = new Vector2(_rb2D.linearVelocity.x + BlossomData.MaxSpeedX * _sentido * Time.deltaTime, (_parabolaEquation[0] * Mathf.Pow(_rb2D.linearVelocity.x, 2) + _parabolaEquation[1] * _rb2D.linearVelocity.x + _parabolaEquation[2]));
+        _rb2D.linearVelocity = new Vector2(_rb2D.linearVelocity.x + BlossomData.MaxSpeedX * _sentido * deltaTime, (_parabolaEquation[0] * Mathf.Pow(_rb2D.linearVelocity.x, 2) + _parabolaEquation[1] * _rb2D.linearVelocity.x + _parabolaEquation[2]));
         if (_rb2D.linearVelocity.x >= BlossomData.MaxSpeedX)
         {
             _sentido = -1;

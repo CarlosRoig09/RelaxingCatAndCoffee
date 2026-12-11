@@ -9,7 +9,7 @@ using Utilities;
 using Utilities.Managers.PauseSystem;
 using static UnityEngine.EventSystems.EventTrigger;
 
-public class LevelManager : MonoBehaviour, IWaitTheEvent
+public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
 {
     private PuntuationController _punC;
     private EnergyController _enC;
@@ -27,32 +27,11 @@ public class LevelManager : MonoBehaviour, IWaitTheEvent
     private GameObject _coffeeBean;
 
     private bool _isPaused = false;
-    public static LevelManager Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                Debug.LogError("Level Manager is NULL");
-            }
-            return _instance;
-        }
-    }
 
-    public EnumLibrary.TypeOfEvent Type { get => EnumLibrary.TypeOfEvent.AddACofee; set => throw new System.NotImplementedException(); }
+    public EnumLibrary.TypeOfEvent EventType { get => EnumLibrary.TypeOfEvent.AddACofee; set => throw new System.NotImplementedException(); }
 
-    private void Awake()
-    {
-        if (_instance != null)
-            Destroy(gameObject);
-        else
-        {
-            //DontDestroyOnLoad(gameObject);
-            _instance = this;
-        }
-    }
     // Start is called before the first frame update
-    void Start()
+    protected override void StartBehaviour()
     {
         _punC = GameObjectLibrary.Instance.PuntuationControllerScript;
         _enC = GameObjectLibrary.Instance.EnergyControllerScript;

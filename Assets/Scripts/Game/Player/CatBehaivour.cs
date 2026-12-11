@@ -4,7 +4,7 @@ using UnityEngine;
 using Interfaces;
 using personalLibrary;
 
-public class CatBehaivour : MonoBehaviour, IHaveTheEvent
+public class CatBehaivour : GameBehaviour, IHaveTheEvent
 {
     [Header("CatMovement")]
 
@@ -59,18 +59,17 @@ public class CatBehaivour : MonoBehaviour, IHaveTheEvent
     public EnumLibrary.TypeOfEvent Type { get => EnumLibrary.TypeOfEvent.AttackFinish; set => throw new System.NotImplementedException(); }
 
     // Start is called before the first frame update
-    void Start()
+    protected override void StartBehaviour()
     {
-        _rb2D= GetComponent<Rigidbody2D>();
+        _rb2D = GetComponent<Rigidbody2D>();
         _reduceSpeed = false;
-        _catAnimCon= GetComponent<CatAnimationController>();
+        _catAnimCon = GetComponent<CatAnimationController>();
         _catSpriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void UpdateBehaviour(float deltaTime)
     {
-        if(_reduceSpeed)
+        if (_reduceSpeed)
         {
             if (_velSign)
             {

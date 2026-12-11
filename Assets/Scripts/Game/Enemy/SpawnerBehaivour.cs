@@ -5,7 +5,7 @@ using personalLibrary;
 using TimerSystem;
 using Utilities;
 
-public class SpawnerBehaivour : MonoBehaviour
+public class SpawnerBehaivour : GameBehaviour
 {
     [SerializeField]
     private GameObject[] _spawnPoints;
@@ -27,14 +27,14 @@ public class SpawnerBehaivour : MonoBehaviour
     private float randomTimeDelay = 0.5f;
     private const float MIN_POSIBLE_TIME = 1f;
     // Start is called before the first frame update
-    void Start()
+    protected override void StartBehaviour()
     {
         _maxTime = 0;
         _startSpecialBlossomSpawnRate = specialBlossomPool.spawnRate;
     }
 
     // Update is called once per frame
-    void Update()
+    protected override void UpdateBehaviour(float deltaTime)
     {
         if (_spawnTimer == null)
         {

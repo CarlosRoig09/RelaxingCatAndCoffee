@@ -103,8 +103,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64bde39cec8dd3e46b142879232cc61d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _type: 2
   _blossomData: {fileID: 11400000, guid: a31bdbc5bcb3a8d498f4dedd59775cb7, type: 2}
-  pooltype: 0
+  pooltype: 5
   _elevation: 0
   _timeStoped: 0.7
 --- !u!50 &4365370125793198599

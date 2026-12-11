@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class AbstractAutoInitializableMonoBehaviour : MonoBehaviour
+public abstract class AbstractAutoInitializableMonoBehaviour : GameBehaviour
 {
 
     [Tooltip("If true, Construct() will be called in Awake.")]
@@ -11,17 +11,16 @@ public abstract class AbstractAutoInitializableMonoBehaviour : MonoBehaviour
     protected bool _isConstructed = false;
     protected bool _isInitialized = false;
 
-    protected virtual void Awake()
+    protected override void AwakeBehaviour()
     {
         HandleAutoConstructionAwake();
     }
-
     protected virtual void HandleAutoConstructionAwake()
     {
         if (_autoConstructOnAwake)
             PerformConstruct();
     }
-    protected virtual void Start()
+    protected override void StartBehaviour()
     {
         HandleAutoInitializationStart();
     }

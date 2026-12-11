@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using TimerSystem;
 using Utilities.Managers.PauseSystem;
 
-public class CatForce : MonoBehaviour, IPausable
+public class CatForce : GameBehaviour, IPausable
 {
     private EnumLibrary.CatForceState _state;
     private EnumLibrary.CatForceState _stateBeforePause;
@@ -33,9 +33,10 @@ public class CatForce : MonoBehaviour, IPausable
     public float MinStrenght;
 
     // Start is called before the first frame update
-    void Start()
+
+    protected override void StartBehaviour()
     {
-        _spriteRenderer= GetComponent<SpriteRenderer>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
         OnFinishedTheAttack += GameObjectLibrary.Instance.CatBehaivourScript.WaitTillAtackFinish;
         _intialScale = transform.localScale;
@@ -52,8 +53,7 @@ public class CatForce : MonoBehaviour, IPausable
         _spriteRenderer.color = _baseColor;
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void UpdateBehaviour(float deltaTime)
     {
         switch (_state)
         {

@@ -4,7 +4,7 @@ using personalLibrary;
 using Interfaces;
 using UnityEngine.UI;
 using NUnit.Framework;
-public class InputController : MonoBehaviour, IWaitTheEvent
+public class InputController : AbstractSingleton<InputController>, IWaitTheEvent
 {
     private static InputController _instance;
     private PlayerInput _playerInput;
@@ -40,12 +40,14 @@ public class InputController : MonoBehaviour, IWaitTheEvent
     private bool _attacking = false;
 
     private bool _isOnMobile;
+    private bool _didAwake = false;
 
-    public EnumLibrary.TypeOfEvent Type => EnumLibrary.TypeOfEvent.AttackFinish;
+    public EnumLibrary.TypeOfEvent EventType => EnumLibrary.TypeOfEvent.AttackFinish;
 
     // Start is called before the first frame update
-    void Awake()
+    protected override void AwakeBehaviour()
     {
+        base.AwakeBehaviour();
         if (_instance != null)
             Destroy(gameObject);
         else
@@ -69,12 +71,15 @@ public class InputController : MonoBehaviour, IWaitTheEvent
                
             }
             _onEscClick = _playerInput.actions["Pause"];
+            _didAwake = true;
+            SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
         }
         catch { Debug.LogError("ERROR: PlayerInput component is missing"); }
     }
 
     void OnEnable()
     {
+        if(_didAwake)
         SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
     }
 
@@ -82,9 +87,9 @@ public class InputController : MonoBehaviour, IWaitTheEvent
     {
         DesubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
     }
-    void Start()
+    protected override void StartBehaviour()
     {
-        GameManager.Instance.OnStartGame += OnStartGame;
+        OnStartGame();
     }
 
     private void OnStartGame()
@@ -97,11 +102,6 @@ public class InputController : MonoBehaviour, IWaitTheEvent
             _catInitialPosition = _catBehaivour.transform.position;
         }
         SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     public void SubscribeEvents(EnumLibrary.Inputs[] inputs)

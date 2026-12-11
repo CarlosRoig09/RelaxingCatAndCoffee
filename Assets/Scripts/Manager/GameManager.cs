@@ -11,21 +11,10 @@ public enum GameFinish
     Win,
     Lose
 }
-public class GameManager : MonoBehaviour
+public class GameManager : AbstractSingleton<GameManager>
 {
     private static GameManager _instance;
 
-    public static GameManager Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                Debug.LogError("Game Manager is NULL");
-            }
-            return _instance;
-        }
-    }
     public delegate void StartGame();
     public event StartGame OnStartGame;
     private EnumLibrary.Scene _scene;
@@ -34,8 +23,9 @@ public class GameManager : MonoBehaviour
     private bool _menuActions;
     private bool _gameOverActions;
     private int _puntuation;
-    private void Awake()
+    protected override void AwakeBehaviour()
     {
+        base.AwakeBehaviour();
         if (_instance != null)
             Destroy(gameObject);
         else
@@ -45,8 +35,9 @@ public class GameManager : MonoBehaviour
         }
     }
     // Start is called before the first frame update
-    void Start()
+    protected override void StartBehaviour()
     {
+        base.StartBehaviour();
         _calledStartGame = false;
         _menuActions = false;
         _gameOverActions = false;
@@ -58,7 +49,7 @@ public class GameManager : MonoBehaviour
         IHaveTheEvent[] eventors = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.InstanceID).OfType<IHaveTheEvent>().ToArray();
         foreach (IHaveTheEvent eventor in eventors)
         {
-                if (eventor.Type == waitTheEvent.Type)
+                if (eventor.Type == waitTheEvent.EventType)
                 {
                     eventor.IHTEvent +=waitTheEvent.MethodForEvent ;
                 }
@@ -70,7 +61,7 @@ public class GameManager : MonoBehaviour
         IHaveTheEvent[] eventors = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.InstanceID).OfType<IHaveTheEvent>().OfType<IHaveTheEvent>().ToArray();
         foreach (IHaveTheEvent eventor in eventors)
         {
-            if (eventor.Type == waitTheEvent.Type)
+            if (eventor.Type == waitTheEvent.EventType)
             {
                 eventor.IHTEvent -= waitTheEvent.MethodForEvent;
             }
