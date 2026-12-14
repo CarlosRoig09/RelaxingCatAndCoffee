@@ -36,6 +36,7 @@ public class BlossomBehaivour : GameBehaviour, IPooledObject, IPausable
     private float[] _parabolaEquation;
 
     private TimerSystem.Timer stopVerticallityTimer = null;
+    private TimerSystem.Timer stopMovementTimer = null;
 
     private const float CHANGE_LAYER_TIME = 0.5f;
     public void InitializeValues()
@@ -109,7 +110,7 @@ public class BlossomBehaivour : GameBehaviour, IPooledObject, IPausable
         _stop = true;
         _rb2D.linearVelocity = new Vector2(0, 0);
         stopVerticallityTimer?.PauseTimer();
-        TimerManager.Instance.CreateTimer(time, onTimerComplete: () => 
+    stopMovementTimer = TimerManager.Instance.CreateTimer(time, onTimerComplete: () => 
         {
             stopVerticallityTimer?.ResumeTimer();
            _rb2D.linearVelocity = new Vector2(speedX, speedY);
@@ -157,14 +158,14 @@ public class BlossomBehaivour : GameBehaviour, IPooledObject, IPausable
     {
        _paused = true;
        stopVerticallityTimer?.PauseTimer();
-        _rb2D.linearVelocity = Vector2.zero;
+        stopMovementTimer?.PauseTimer();
     }
 
     public void OnResume()
     {
         _paused = false;
         stopVerticallityTimer?.ResumeTimer();
-        _rb2D.linearVelocity = Vector2.zero;
+        stopMovementTimer?.ResumeTimer();
     }
     private void OnDestroy()
     {

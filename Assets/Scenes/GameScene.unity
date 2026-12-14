@@ -1265,6 +1265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc80a3fb24bb3bd4cb0ea90ef0aadf94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  endScreenTime: 0.5
 --- !u!61 &368490135
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4465,9 +4466,9 @@ MonoBehaviour:
   - {fileID: 205794483}
   - {fileID: 1504700606}
   - {fileID: 1671724072}
-  - {fileID: 1051929447}
   - {fileID: 363788572}
   - {fileID: 749284569}
+  - {fileID: 1051929447}
   - {fileID: 1504700609}
 --- !u!4 &1105475855
 Transform:
