@@ -17,10 +17,10 @@ public class ConfigurationController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKey(KeyCode.Escape))
-        {
-            gameObject.SetActive(false);
-        }
+        //if(Input.GetKey(KeyCode.Escape))
+        //{
+        //    gameObject.SetActive(false);
+        //}
     }
 
     public void GeneralGroupMod(Slider slider)

@@ -6,23 +6,15 @@ using System.Linq;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
-public enum GameFinish
-{
-    Win,
-    Lose
-}
+//Game manager is deprecable, since is more like a Scene Loader that passes by the puntuation and an event handel.
+//It's functions should be divided by the LevelManager to pass the puntuation, a scene loader script and a event handle script 
 public class GameManager : AbstractSingleton<GameManager>
 {
     private static GameManager _instance;
 
     public delegate void StartGame();
     public event StartGame OnStartGame;
-    private EnumLibrary.Scene _scene;
-    private bool _calledStartGame;
     public delegate void ChangeScene(string scene);
-    private bool _menuActions;
-    private bool _gameOverActions;
-    private int _puntuation;
     protected override void AwakeBehaviour()
     {
         base.AwakeBehaviour();
@@ -30,7 +22,6 @@ public class GameManager : AbstractSingleton<GameManager>
             Destroy(gameObject);
         else
         {
-            DontDestroyOnLoad(gameObject);
             _instance = this;
         }
     }
@@ -38,9 +29,6 @@ public class GameManager : AbstractSingleton<GameManager>
     protected override void StartBehaviour()
     {
         base.StartBehaviour();
-        _calledStartGame = false;
-        _menuActions = false;
-        _gameOverActions = false;
         PlayerPrefs.SetString("Difficulty", "Normal");
     }
    
@@ -76,7 +64,7 @@ public class GameManager : AbstractSingleton<GameManager>
 
     public void ExitGameScene()
     {
-        _puntuation = GameObjectLibrary.Instance.PuntuationControllerScript.Value;
+        PlayerPrefs.SetInt("Puntuation",GameObjectLibrary.Instance.PuntuationControllerScript.Value);
     }
 
     public void LoadScene(EnumLibrary.Scene escena,string difficulty = "")
@@ -88,9 +76,6 @@ public class GameManager : AbstractSingleton<GameManager>
         switch (escena)
         {
             case EnumLibrary.Scene.GameScreen:
-
-                _calledStartGame = false;
-                _puntuation = 0;
                 AudioManager.instance.Stop("MenuTheme");
                 AudioManager.instance.Play("Theme");
                 PlayerPrefs.SetString("Difficulty", difficulty);
@@ -99,17 +84,30 @@ public class GameManager : AbstractSingleton<GameManager>
             case EnumLibrary.Scene.GameMenu:
                 AudioManager.instance.Stop("Theme");
                 AudioManager.instance.Play("MenuTheme");
-                _menuActions = false;
                 SceneManager.LoadScene("Menu");
                 break;
             case EnumLibrary.Scene.GameOverScreen:
                 AudioManager.instance.Stop("Theme");
-                _gameOverActions = false;
                 SceneManager.LoadScene("GameOver");
                 break;
             default:
                 break;
        }
 
+    }
+
+    public EnumLibrary.Scene GetActiveScene()
+    {
+        switch (SceneManager.GetActiveScene().name)
+        {
+            case "GameScene":
+                return EnumLibrary.Scene.GameScreen;
+            case "Menu":
+                return EnumLibrary.Scene.GameMenu;
+            case "GameOver":
+                return EnumLibrary.Scene.GameOverScreen;
+            default:
+                return EnumLibrary.Scene.GameOverScreen;
+        }
     }
 }

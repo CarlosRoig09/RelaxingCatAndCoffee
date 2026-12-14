@@ -17,8 +17,18 @@ public class UIManager : AbstractSingleton<UIManager>
     // Start is called before the first frame update
     protected override void StartBehaviour()
     {
-        //Know in wich scene it is
-        OnStartGame();
+        switch (GameManager.Instance.GetActiveScene())
+        {
+            case EnumLibrary.Scene.GameMenu:
+                HideSettingsPopUp();
+                break;
+            case EnumLibrary.Scene.GameScreen:
+                OnStartGame();
+                break;
+            case EnumLibrary.Scene.GameOverScreen:
+                ShowPuntuationGameOver(PlayerPrefs.GetInt("Puntuation"));
+                break;
+        }
     }   
     void OnStartGame()
     {
@@ -32,6 +42,11 @@ public class UIManager : AbstractSingleton<UIManager>
         _firstTime= true;
         _pauseMenu = GameObject.Find("PausePanel");
         _pauseMenu.SetActive(false);
+    }
+
+    void OnStartMenu()
+    {
+
     }
 
     // Update is called once per frame
