@@ -5,6 +5,7 @@ using personalLibrary;
 using UnityEngine.UI;
 using TimerSystem;
 using Utilities.Managers.PauseSystem;
+using System.Runtime.InteropServices;
 
 public class CatForce : GameBehaviour, IPausable
 {
@@ -145,5 +146,10 @@ public class CatForce : GameBehaviour, IPausable
     private void OnDisable()
     {
         PauseManager.Instance.UnregisterPausable(this);
+    }
+
+    public GameScriptType GameScriptType()
+    {
+       return Type;
     }
 }

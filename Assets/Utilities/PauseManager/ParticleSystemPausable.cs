@@ -36,4 +36,9 @@ public class ParticleSystemPausable : MonoBehaviour, IPausable
             ps.Play();
         }
     }
+
+    public GameScriptType GameScriptType()
+    {
+        return global::GameScriptType.UIAndAnimations;
+    }
 }

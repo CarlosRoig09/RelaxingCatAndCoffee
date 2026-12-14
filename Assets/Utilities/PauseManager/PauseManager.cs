@@ -12,9 +12,14 @@ namespace Utilities.Managers.PauseSystem
     public class PauseManager : AbstractSingleton<PauseManager>
     {
         private bool _isGamePaused = false;
+        private bool _isMechanicPaused = false;
         private readonly List<IPausable> _pausableComponents = new List<IPausable>(); 
+        private readonly List<IPausable> _pausableGameplayComponents = new List<IPausable>();
         public UnityEvent onGamePaused;
         public UnityEvent onGameResumed;
+        //It Should Be a Singelton
+        [SerializeField]
+        private GameBehaviourController GameBehaviourController;
         public bool IsGamePaused => _isGamePaused;  
 
         #region Pause_Control
@@ -25,8 +30,8 @@ namespace Utilities.Managers.PauseSystem
             if (_isGamePaused) return;
 
             _isGamePaused = true;
-            //Time.timeScale = 0f;
-            // MainMenuManager.Instance.TransitionBetweenScreens(ScreensType.PAUSE, -1);
+            _isMechanicPaused = true;
+ 
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
@@ -35,7 +40,31 @@ namespace Utilities.Managers.PauseSystem
             {
                 pausable?.OnPause();  
             }
+        }
 
+        public void PauseOnlyGameMechanics()
+        {
+            if (_isMechanicPaused) return;
+
+            _isMechanicPaused = true;
+
+
+            foreach (var pausable in _pausableGameplayComponents)
+            {
+                pausable?.OnPause();
+            }
+        }
+
+        public void ResumeOnlyGameMechanics()
+        {
+            if (!_isMechanicPaused) return;
+
+            _isMechanicPaused = false;
+
+            foreach (var pausable in _pausableGameplayComponents)
+            {
+                pausable?.OnResume();
+            }
         }
        
         public void ResumeGame()
@@ -43,8 +72,8 @@ namespace Utilities.Managers.PauseSystem
             if (!_isGamePaused) return;
 
             _isGamePaused = false;
-            Time.timeScale = 1f;
-            // MainMenuManager.Instance.CloseScreen();
+            _isMechanicPaused = false;
+
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             onGameResumed?.Invoke();
@@ -95,6 +124,15 @@ namespace Utilities.Managers.PauseSystem
             if (!_pausableComponents.Contains(pausable))
             {
                 _pausableComponents.Add(pausable);
+            }
+            if (!_pausableGameplayComponents.Contains(pausable))
+            {
+                if (pausable.GameScriptType() == GameScriptType.Mechanics || 
+                    pausable.GameScriptType() == GameScriptType.UIAndAnimations ||
+                    pausable.GameScriptType()== GameScriptType.Physics)
+                {
+                    _pausableGameplayComponents.Add(pausable);
+                }
             }
         }
 

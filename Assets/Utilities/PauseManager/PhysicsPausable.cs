@@ -43,4 +43,9 @@ public class PhysicsPausable : MonoBehaviour, IPausable
         rigidbodyToPause.angularVelocity = _originalAngularVelocity;
 
     }
+
+    public GameScriptType GameScriptType()
+    {
+        return global::GameScriptType.Physics;
+    }
 }

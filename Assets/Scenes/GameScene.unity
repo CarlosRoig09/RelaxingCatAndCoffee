@@ -677,6 +677,7 @@ MonoBehaviour:
   onGameResumed:
     m_PersistentCalls:
       m_Calls: []
+  GameBehaviourController: {fileID: 1105475854}
 --- !u!4 &167555568
 Transform:
   m_ObjectHideFlags: 0
@@ -4467,6 +4468,7 @@ MonoBehaviour:
   - {fileID: 1051929447}
   - {fileID: 363788572}
   - {fileID: 749284569}
+  - {fileID: 1504700609}
 --- !u!4 &1105475855
 Transform:
   m_ObjectHideFlags: 0
@@ -6713,7 +6715,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78e1cf66e5ce9f54491ccb87f9a4b1b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _type: 2
+  _type: 3
   _idleMaxTime: 50
 --- !u!114 &1504700610
 MonoBehaviour:

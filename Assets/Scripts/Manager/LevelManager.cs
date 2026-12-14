@@ -52,10 +52,7 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
 
     void OnDisable()
     {
-        if (_isPaused)
-        {
-            ResumeGame(true);
-        }
+
     }
 
     public void PauseGame(bool activeUI = true)
@@ -65,6 +62,22 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
         if(activeUI)
             UIManager.Instance.PauseMenu();
         PauseManager.Instance.PauseGame();
+    }
+
+    public void PauseOnlyGameMechanics()
+    {
+        _isPaused = true;
+        GameObjectLibrary.Instance.InputManager.DesubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
+
+        PauseManager.Instance.PauseOnlyGameMechanics();
+    }
+
+    public void ResumeGameMechanics()
+    {
+        _isPaused = false;
+        GameObjectLibrary.Instance.InputManager.SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick });
+       
+        PauseManager.Instance.ResumeOnlyGameMechanics();
     }
 
     public void ResumeGame(bool desactivateUI = true)
@@ -86,19 +99,21 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
     public void OnEndScreenReach(float time, BlossomBehaivour blossomBehaivour, int puntuation, int energy)
     {
         GameObjectLibrary.Instance.InputManager.DesubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
-        StartCoroutine(StopMomentum(time, puntuation, energy, blossomBehaivour));
+        StopGameMomentum(time, puntuation, energy, blossomBehaivour);
     }
 
     //Provisional Impact Frame
-    private IEnumerator StopMomentum(float time, int puntuation, int energy, BlossomBehaivour blossomBehaivour)
+    private void StopGameMomentum(float time, int puntuation, int energy, BlossomBehaivour blossomBehaivour)
     {
-        PauseGame(false);
-        yield return new WaitForSeconds(time);
-        ModifyEnergy(energy);
-        ModifyPuntuation(puntuation);
-        ObjectPoolManager.Instance.DesactivatePooledObject(blossomBehaivour, blossomBehaivour.gameObject);
-        ResumeGame(false);
-        GameObjectLibrary.Instance.InputManager.SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
+        PauseOnlyGameMechanics();
+        TimerManager.Instance.CreateTimer(time, onTimerComplete: () =>
+        {
+            ModifyEnergy(energy);
+            ModifyPuntuation(puntuation);
+            ObjectPoolManager.Instance.DesactivatePooledObject(blossomBehaivour, blossomBehaivour.gameObject);
+            ResumeGameMechanics();
+            GameObjectLibrary.Instance.InputManager.SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
+        });
     }
 
 

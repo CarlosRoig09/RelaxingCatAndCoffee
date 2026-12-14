@@ -7,8 +7,8 @@ public class TimerManager : AbstractSingleton<TimerManager>, IPausable
     {
     public List<Timer> ActiveTimers {get=>_activeTimers;}
     private List<Timer> _activeTimers = new List<Timer>();
+    private List<Timer> _timersToAdd = new List<Timer>();
     private List<Timer> _timersToRemove = new List<Timer>();
-    private List<Timer>  _timersToResume = new List<Timer>();
     private bool _paused = false;
     protected override void StartBehaviour()
     {
@@ -35,9 +35,7 @@ public class TimerManager : AbstractSingleton<TimerManager>, IPausable
         return null;
      }
         Timer currentTimer = new Timer(time,timerType, isPausable, onTimerStart,onTimerUpdate,onTimerComplete);
-        _activeTimers.Add(currentTimer);
-        if(startOnCreate)
-            StartTimer(currentTimer);
+        _timersToAdd.Add(currentTimer);
       return currentTimer;   
     }
 
@@ -48,15 +46,19 @@ public class TimerManager : AbstractSingleton<TimerManager>, IPausable
             Debug.LogError("Timer given to start is null.");                
             return;
         }
-        if (!_activeTimers.Contains(timerToStart))
+        if (!_timersToAdd.Contains(timerToStart))
         {
-            _activeTimers.Add(timerToStart);
+            _timersToAdd.Add(timerToStart);
         }
         timerToStart.StartTimer();      
     }
 
     private void UpdateTimers(float deltaTime)
     {
+      if(_timersToAdd.Count > 0)
+       {
+         AddNewTimers();
+       }
       foreach(Timer activeTimer in _activeTimers)
       {
         if (activeTimer.IsRunning && !activeTimer.IsPaused)
@@ -70,7 +72,7 @@ public class TimerManager : AbstractSingleton<TimerManager>, IPausable
       }
       if(_timersToRemove.Count>0){
       RemoveNotRunningTimers();   
-      } 
+      }
     }
     private void RemoveNotRunningTimers()
     {
@@ -79,6 +81,16 @@ public class TimerManager : AbstractSingleton<TimerManager>, IPausable
             _activeTimers.Remove(timerToRemove);    
         }
         _timersToRemove.Clear();     
+    }
+
+    private void AddNewTimers()
+    {
+       foreach (Timer timerToAdd in _timersToAdd)
+       {
+            _activeTimers.Add(timerToAdd);
+            StartTimer(timerToAdd);
+       }
+       _timersToAdd.Clear();
     }
 
     public void ModifyTimer(Timer timer,float? newTime = null, TimerType? timerType = null, Action onTimerStart = null, Action<float> onTimerUpdate = null, Action onTimerComplete = null)
@@ -117,6 +129,11 @@ public class TimerManager : AbstractSingleton<TimerManager>, IPausable
         public void OnResume()
         {
             _paused = false;
+        }
+
+        public GameScriptType GameScriptType()
+        {
+            return Type;
         }
     }
 }

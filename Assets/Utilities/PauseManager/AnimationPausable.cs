@@ -36,4 +36,9 @@ public class AnimationPausable : MonoBehaviour, IPausable
             animator.speed = _originalSpeed;  
         }
     }
+
+    public GameScriptType GameScriptType()
+    {
+        return global::GameScriptType.UIAndAnimations;
+    }
 }

@@ -108,10 +108,10 @@ public class BlossomBehaivour : GameBehaviour, IPooledObject, IPausable
         float speedY = _rb2D.linearVelocity.y;
         _stop = true;
         _rb2D.linearVelocity = new Vector2(0, 0);
-        stopVerticallityTimer.PauseTimer();
+        stopVerticallityTimer?.PauseTimer();
         TimerManager.Instance.CreateTimer(time, onTimerComplete: () => 
         {
-            stopVerticallityTimer.ResumeTimer();
+            stopVerticallityTimer?.ResumeTimer();
            _rb2D.linearVelocity = new Vector2(speedX, speedY);
            _stop = false;
         });
@@ -156,14 +156,23 @@ public class BlossomBehaivour : GameBehaviour, IPooledObject, IPausable
     public void OnPause()
     {
        _paused = true;
+       stopVerticallityTimer?.PauseTimer();
+        _rb2D.linearVelocity = Vector2.zero;
     }
 
     public void OnResume()
     {
         _paused = false;
+        stopVerticallityTimer?.ResumeTimer();
+        _rb2D.linearVelocity = Vector2.zero;
     }
     private void OnDestroy()
     {
       PauseManager.Instance?.UnregisterPausable(this);
+    }
+
+    public GameScriptType GameScriptType()
+    {
+        return Type;
     }
 }

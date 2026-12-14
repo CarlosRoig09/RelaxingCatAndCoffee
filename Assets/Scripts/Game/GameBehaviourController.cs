@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
+using Utilities.Managers.PauseSystem;
 
 public class GameBehaviourController : MonoBehaviour
 {
+    //It Should be a singelton
     [SerializeField]
     private GameBehaviour[] gameBehaviours;
 
@@ -11,8 +13,6 @@ public class GameBehaviourController : MonoBehaviour
     private List<GameBehaviour> _physics = new List<GameBehaviour>();
     private List<GameBehaviour> _meachanics = new List<GameBehaviour>();
     private List<GameBehaviour> _UI = new List<GameBehaviour>();
-
-    private bool _pauseOnlyMechanics = false;
 
     private void Awake()
     {
@@ -82,7 +82,7 @@ public class GameBehaviourController : MonoBehaviour
         }
         foreach (var mechanic in _meachanics)
         {
-            if (mechanic.gameObject.activeInHierarchy||!_pauseOnlyMechanics)
+            if (mechanic.gameObject.activeInHierarchy)
             {
                 mechanic.UpdateIt(Time.deltaTime);
             }
