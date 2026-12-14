@@ -11,10 +11,9 @@ public class BKBehaivour : GameBehaviour, IWaitTheEvent, IHaveTheEvent
     private int _id;
     private int cofeeCount;
     private bool countCofee;
-    [SerializeField]
     private int _obtainCofee;
     [SerializeField]
-    private CofeeData _cofeeData;
+    private CoffeeData _cofeeData;
     [SerializeField]
     private Sprite[] _sprites;
     private int _spritecount;
@@ -40,6 +39,7 @@ public class BKBehaivour : GameBehaviour, IWaitTheEvent, IHaveTheEvent
         GameManager.Instance.SubscribeEvent(this);
         _spritecount = 0;
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _obtainCofee = LevelManager.Instance.CurrentDifficulty.GetMaxBlossomQuantityForCoffee();
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

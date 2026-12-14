@@ -1004,7 +1004,6 @@ MonoBehaviour:
   _spawnPoints:
   - {fileID: 1326239635}
   - {fileID: 1699271524}
-  speedUpY: 0.2
   maxSpawnTime: 10.5
   maxExtraSpeedY: 0.5
   specialBlossomSpawnRateMod: 15
@@ -4466,6 +4465,8 @@ MonoBehaviour:
   - {fileID: 205794483}
   - {fileID: 1504700606}
   - {fileID: 1671724072}
+  - {fileID: 1946551165}
+  - {fileID: 1549849128}
   - {fileID: 363788572}
   - {fileID: 749284569}
   - {fileID: 1051929447}
@@ -4834,7 +4835,6 @@ MonoBehaviour:
   _type: 0
   _autoConstructOnAwake: 1
   _autoInitializeOnStart: 1
-  _maxEnergyValue: 100
   _energyDifficultDecrease:
     serializedVersion: 2
     m_Curve:
@@ -4877,7 +4877,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  maxPuntuationReference: 1000
   _puntuationCurve:
     serializedVersion: 2
     m_Curve:
@@ -4975,6 +4974,11 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _coffeeBean: {fileID: 843049890083918950, guid: 014575188a6366449b3455c37e96558e, type: 3}
+  difficultyDatas:
+  - difficultySettings: {fileID: 11400000, guid: 6f762eda48542ea47af0b78777b98737, type: 2}
+  - difficultySettings: {fileID: 11400000, guid: 27aaec03592eab743bbeaaca66e3185b, type: 2}
+  - difficultySettings: {fileID: 11400000, guid: c5b8bb4f747799b49b9a2de90c6c964e, type: 2}
+  - difficultySettings: {fileID: 11400000, guid: b4d579fe29fa0ee4bac98bb4bfe083aa, type: 2}
 --- !u!1 &1239661996
 GameObject:
   m_ObjectHideFlags: 0
@@ -7562,6 +7566,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2287d1f89cfde9f468536732bb196542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _type: 2
   startValue: 150
 --- !u!114 &1566789216 stripped
 MonoBehaviour:
@@ -8969,6 +8974,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed2fc805b1b388d4a90e273c186482d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _type: 2
   startValue: 100
 --- !u!1 &1950413490
 GameObject:

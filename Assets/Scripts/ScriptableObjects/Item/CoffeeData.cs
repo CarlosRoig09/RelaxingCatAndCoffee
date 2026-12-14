@@ -2,8 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "CofeeData", menuName = "ScriptableObjects/Data/Item/CofeeData")]
-public class CofeeData : ScriptableObject
+[CreateAssetMenu(fileName = "CoffeeData", menuName = "ScriptableObjects/Data/Item/CoffeeData")]
+public class CoffeeData : ScriptableObject
 {
     public int Energy;
     public float Countdown;

@@ -1,6 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
-public  abstract class ModificableValue : MonoBehaviour
+public  abstract class ModificableValue : GameBehaviour
 {
     public int Value { get=> modValue; set=> modValue = value; }
     protected int modValue;
@@ -8,10 +8,11 @@ public  abstract class ModificableValue : MonoBehaviour
     [SerializeField]
     protected int startValue = 0;
 
-    protected virtual void Start()
+    protected override void StartBehaviour()
     {
         modValue = startValue;
     }
+   
     public virtual void ModifyValue(int mod)
     {
         Value += mod;

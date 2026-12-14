@@ -43,7 +43,7 @@ public class BlossomBehaivour : GameBehaviour, IPooledObject, IPausable
     {
         PauseManager.Instance.RegisterPausable(this);
         _rb2D = GetComponent<Rigidbody2D>();
-        _maxSpeedY = BlossomData.MaxSpeedY;
+        _maxSpeedY = LevelManager.Instance.CurrentDifficulty.GetBlossomExtrStartSpeedByPercentage(BlossomData.MaxSpeedY);
         _baseSpeedY = _maxSpeedY;
         RegisterOnGameBehaviourController();
     }

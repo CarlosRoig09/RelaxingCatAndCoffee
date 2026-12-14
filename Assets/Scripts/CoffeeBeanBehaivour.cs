@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CofeeBeanBehaivour : MonoBehaviour
+public class CoffeeBeanBehaivour : MonoBehaviour
 {
     public Vector3 SpawnPosition;
     public Vector3 SpawnDirection;

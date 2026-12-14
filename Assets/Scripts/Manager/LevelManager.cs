@@ -7,38 +7,44 @@ using TimerSystem;
 using UnityEngine;
 using Utilities;
 using Utilities.Managers.PauseSystem;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
 {
     private PuntuationController _punC;
     private EnergyController _enC;
-    [SerializeField]
-    private int _maxEnergyValue;
-    private static LevelManager _instance;
     private CatAnimationController _catAnimationController;
     [SerializeField]
     private AnimationCurve _energyDifficultDecrease;
-    [SerializeField]
-    private int maxPuntuationReference = 1000;
+    private int _maxPuntuationReference = 1000;
     [SerializeField]
     private AnimationCurve _puntuationCurve;
     [SerializeField]
     private GameObject _coffeeBean;
+    [SerializeField]
+    private List<DifficultyData> difficultyDatas;
+    public IDifficultyData CurrentDifficulty { get => _currentDifficulty; }
+    private IDifficultyData _currentDifficulty;
 
     private bool _isPaused = false;
 
     public EnumLibrary.TypeOfEvent EventType { get => EnumLibrary.TypeOfEvent.AddACofee; set => throw new System.NotImplementedException(); }
 
+    protected override void AwakeBehaviour()
+    {
+        base.AwakeBehaviour();
+        _currentDifficulty = SelectDifficulty();
+
+        _energyDifficultDecrease = _currentDifficulty.GetEnergyCurve();
+        _puntuationCurve = _currentDifficulty.GetPuntuationCurve();
+        _maxPuntuationReference = _currentDifficulty.GetMaxPuntuationReference();
+    }
     // Start is called before the first frame update
     protected override void StartBehaviour()
     {
         _punC = GameObjectLibrary.Instance.PuntuationControllerScript;
         _enC = GameObjectLibrary.Instance.EnergyControllerScript;
         _catAnimationController = GameObjectLibrary.Instance.CatAnimationControllerScript;
-        _enC.Value = _maxEnergyValue;
         UIManager.Instance.ModifyPunHUD(_punC.Value);
-        UIManager.Instance.ModifyEnergyHUD(_enC.Value);
         GameManager.Instance.SubscribeEvent(this);
     }
 
@@ -50,9 +56,17 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
         }
     }
 
-    void OnDisable()
+    private IDifficultyData SelectDifficulty()
     {
-
+        string difficultyName = PlayerPrefs.GetString("Difficulty");
+        foreach(var difficulty in difficultyDatas)
+        {
+            if(difficulty.DifficultyName == difficultyName)
+            {
+                return difficulty;
+            }
+        }
+        return null;
     }
 
     public void PauseGame(bool activeUI = true)
@@ -141,7 +155,7 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
     {
         float energyToMaxEnergyeToEvaluate = (float)_enC.Value/(float)_enC.StartValue;
         float energyInfluence = _energyDifficultDecrease.Evaluate(energyToMaxEnergyeToEvaluate);
-        float puntuationToMaxPuntuationToEvaluate = (float)_punC.Value/(float)maxPuntuationReference;
+        float puntuationToMaxPuntuationToEvaluate = (float)_punC.Value/(float)_maxPuntuationReference;
         float puntuationAndEnergyDifficultyInfluence = _puntuationCurve.Evaluate(puntuationToMaxPuntuationToEvaluate) * energyInfluence;
         return puntuationAndEnergyDifficultyInfluence;
     }
@@ -179,4 +193,88 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
         GameObjectLibrary.Instance.InputManager.SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnRightClick });
         GameManager.Instance.DeSubscribeEvent(this);
     }
+}
+
+[Serializable]
+public class DifficultyData: IDifficultyData
+{
+    [SerializeField]
+    private DifficultySettings difficultySettings;
+
+    public string DifficultyName => difficultySettings.DifficultyName;
+    public float GetBlossomExtraSpeedUpByPercentage(float blossomSpeedY)
+    {
+        return blossomSpeedY - (blossomSpeedY * (difficultySettings.MaxExtraSpeedUpPercentage % 100));
+    }
+
+    public float GetBlossomExtrStartSpeedByPercentage(float blossomSpeedY)
+    {
+       return blossomSpeedY - (blossomSpeedY * (difficultySettings.ExtraPercentageStartSpeedUp % 100));
+    }
+
+    public float GetBlossomRandomSpawnTimeDelay()
+    {
+       return difficultySettings.RandomTimeDelay;
+    }
+
+    public AnimationCurve GetEnergyCurve()
+    {
+        return difficultySettings.EnergyCurve;
+    }
+
+    public int GetHealthRecoverByDrinkingCoffee()
+    {
+        return difficultySettings.HealthRecover;
+    }
+
+    public int GetMaxBlossomQuantityForCoffee()
+    {
+        return difficultySettings.MaxBlossomQuantityForCoffee;
+    }
+
+    public float GetMaxBlossomSpawnTime()
+    {
+        return difficultySettings.MaxSpawnTime;
+    }
+
+    public int GetMaxPlayerEnergy()
+    {
+        return difficultySettings.totalPlayerEnergy;
+    }
+
+    public int GetMaxPuntuationReference()
+    {
+       return difficultySettings.maxPuntuationReference;
+    }
+
+    public AnimationCurve GetPuntuationCurve()
+    {
+        return difficultySettings.PuntuationCurve;
+    }
+
+    public float GetSpecialBlossomSpawnRateMod()
+    {
+        return difficultySettings.SpecialBlossomSpawnRateMod;
+    }
+}
+
+public interface IDifficultyData
+{
+    public int GetMaxPlayerEnergy();
+    public int GetMaxPuntuationReference();
+
+    public AnimationCurve GetPuntuationCurve();
+    public AnimationCurve GetEnergyCurve();
+
+    public float GetMaxBlossomSpawnTime();
+    public float GetBlossomRandomSpawnTimeDelay();
+
+    public float GetBlossomExtraSpeedUpByPercentage(float blossomSpeedY);
+    public float GetBlossomExtrStartSpeedByPercentage(float blossomSpeedY);
+
+    public float GetSpecialBlossomSpawnRateMod();
+
+    public int GetMaxBlossomQuantityForCoffee();
+
+    public int GetHealthRecoverByDrinkingCoffee();
 }

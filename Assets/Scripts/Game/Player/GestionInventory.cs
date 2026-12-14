@@ -17,19 +17,20 @@ public class GestionInventory : GameBehaviour, IWaitTheEvent, IHaveTheEvent
 
     public void MethodForEvent(object value)
     {
-        AddCofee((CofeeData)value);
+        AddCofee((CoffeeData)value);
     }
 
     // Start is called before the first frame update
     protected override void StartBehaviour()
     {
         _cloneInventory = Instantiate(_inventory);
-        _cloneInventory.Cofees = new Queue<CofeeData>();
+        _cloneInventory.Cofees = new Queue<CoffeeData>();
         GameManager.Instance.SubscribeEvent(this);
     }
 
-    private void AddCofee(CofeeData cofeeData)
+    private void AddCofee(CoffeeData cofeeData)
     {
+        cofeeData.Energy = LevelManager.Instance.CurrentDifficulty.GetHealthRecoverByDrinkingCoffee();
             _cloneInventory.Cofees.Enqueue(cofeeData);
             UIManager.Instance.AddCofeeHUD();
         ComprobeCapacity();

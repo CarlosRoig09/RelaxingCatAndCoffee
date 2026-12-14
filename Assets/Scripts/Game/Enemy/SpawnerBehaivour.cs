@@ -10,27 +10,29 @@ public class SpawnerBehaivour : GameBehaviour
     [SerializeField]
     private GameObject[] _spawnPoints;
     private float _maxTime;
-
-    [SerializeField]
-    private float speedUpY = 0.2f;
     private Timer _spawnTimer;
-    [SerializeField]
-    private float maxSpawnTime = 5f;
-    [SerializeField]
-    private float maxExtraSpeedY = 0.5f;
+    private float _maxSpawnTime = 5f;
+
     private float _startSpecialBlossomSpawnRate;
-    [SerializeField]
-    private float specialBlossomSpawnRateMod = 10f;
+    private float _specialBlossomSpawnRateMod = 10f;
     [SerializeField]
     private ObjectPoolSO specialBlossomPool;
-    [SerializeField]
-    private float randomTimeDelay = 0.5f;
+    private float _randomTimeDelay = 0.5f;
     private const float MIN_POSIBLE_TIME = 1f;
+
+    private IDifficultyData _difficultyData;
     // Start is called before the first frame update
     protected override void StartBehaviour()
     {
         _maxTime = 0;
+        _maxSpawnTime = LevelManager.Instance.CurrentDifficulty.GetMaxBlossomSpawnTime();
+        _difficultyData = LevelManager.Instance.CurrentDifficulty;
+
+        _randomTimeDelay = _difficultyData.GetBlossomRandomSpawnTimeDelay();
+        _specialBlossomSpawnRateMod = _difficultyData.GetSpecialBlossomSpawnRateMod();
+
         _startSpecialBlossomSpawnRate = specialBlossomPool.spawnRate;
+
     }
 
     // Update is called once per frame
@@ -51,12 +53,13 @@ public class SpawnerBehaivour : GameBehaviour
         if (blossomBehaivour == null)
             return;
         float puntuationEvaluate = LevelManager.Instance.CurrentPuntuationCurve();
+        float maxExtraSpeedY = _difficultyData.GetBlossomExtraSpeedUpByPercentage(blossomBehaivour.BaseSpeedY);
         blossomBehaivour.MaxSpeedY = blossomBehaivour.BaseSpeedY - (maxExtraSpeedY - maxExtraSpeedY * puntuationEvaluate);
-        specialBlossomPool.spawnRate = _startSpecialBlossomSpawnRate + (specialBlossomSpawnRateMod - specialBlossomSpawnRateMod * puntuationEvaluate);
+        specialBlossomPool.spawnRate = _startSpecialBlossomSpawnRate + (_specialBlossomSpawnRateMod - _specialBlossomSpawnRateMod * puntuationEvaluate);
 
-        _maxTime = maxSpawnTime * puntuationEvaluate;
-        _maxTime += Random.Range(-randomTimeDelay, randomTimeDelay);
-        _maxTime = Mathf.Clamp(_maxTime, MIN_POSIBLE_TIME, maxSpawnTime);
+        _maxTime = _maxSpawnTime * puntuationEvaluate;
+        _maxTime += Random.Range(-_randomTimeDelay, _randomTimeDelay);
+        _maxTime = Mathf.Clamp(_maxTime, MIN_POSIBLE_TIME, _maxSpawnTime);
         Debug.Log("Max Time: " + _maxTime + " PuntuationEvaluate : " + puntuationEvaluate);
     }
 

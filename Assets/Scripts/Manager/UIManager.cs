@@ -20,7 +20,7 @@ public class UIManager : AbstractSingleton<UIManager>
         switch (GameManager.Instance.GetActiveScene())
         {
             case EnumLibrary.Scene.GameMenu:
-                HideSettingsPopUp();
+                OnStartMenu();
                 break;
             case EnumLibrary.Scene.GameScreen:
                 OnStartGame();
@@ -46,24 +46,24 @@ public class UIManager : AbstractSingleton<UIManager>
 
     void OnStartMenu()
     {
-
+        _settingPopUp = GameObject.Find("SettingPopUp");
+        _difficultyPopUp = GameObject.Find("DifficultyPopUp");
+        HideSettingsPopUp();
+        HideDifficultyPopUp();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void HideSettingsPopUp()
     {
-       _settingPopUp = GameObject.Find("SettingPopUp");
         _settingPopUp.SetActive(false);
     }
 
     public void ShowSettingsPopUp()
     {
         _settingPopUp.SetActive(true);
+    }
+
+    public void HideDifficultyPopUp()
+    {
+        _difficultyPopUp.SetActive(false);
     }
 
     public void ShowDifficultyPanel()
