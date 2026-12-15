@@ -187,6 +187,14 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
 
     public void CallGameOver()
     {
+        int currentCurrency = PlayerPrefs.GetInt("Currency");
+        float maxCurrency = _currentDifficulty.GetMaxCurrency();
+        float puntuationPercentage = _punC.Value / (float)_maxPuntuationReference;
+        float currencyEvaluate = (float)_currentDifficulty.GetCurrencyCurve().Evaluate(puntuationPercentage);
+        float currencyToAdd = maxCurrency * currencyEvaluate;
+        currentCurrency += Mathf.RoundToInt(currencyToAdd);
+        PlayerPrefs.SetInt("CurrencyObtained", Mathf.RoundToInt(currencyToAdd));
+        PlayerPrefs.SetInt("Currency",currentCurrency);
         GameManager.Instance.GameOver();
     }
 
@@ -219,6 +227,11 @@ public class DifficultyData: IDifficultyData
        return difficultySettings.RandomTimeDelay;
     }
 
+    public AnimationCurve GetCurrencyCurve()
+    {
+        return difficultySettings.CurrencyByPuntuation;
+    }
+
     public AnimationCurve GetEnergyCurve()
     {
         return difficultySettings.EnergyCurve;
@@ -237,6 +250,11 @@ public class DifficultyData: IDifficultyData
     public float GetMaxBlossomSpawnTime()
     {
         return difficultySettings.MaxSpawnTime;
+    }
+
+    public int GetMaxCurrency()
+    {
+        return difficultySettings.MaxCurrencyReference;
     }
 
     public int GetMaxPlayerEnergy()
@@ -279,4 +297,7 @@ public interface IDifficultyData
     public int GetMaxBlossomQuantityForCoffee();
 
     public int GetHealthRecoverByDrinkingCoffee();
+
+    public int GetMaxCurrency();
+    public AnimationCurve GetCurrencyCurve();
 }

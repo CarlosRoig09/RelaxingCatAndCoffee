@@ -6796,7 +6796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _type: 2
-  startValue: 0
+  startValue: 1000
 --- !u!114 &1566789216 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2070571473246253710, guid: 90c3208193de0b944bea679276b11bff, type: 3}

@@ -22,4 +22,8 @@ public class DifficultySettings : ScriptableObject
     [Header("Coffee")]
     public int MaxBlossomQuantityForCoffee = 5;
     public int HealthRecover = 25;
+
+    [Header("Currency")]
+    public int MaxCurrencyReference = 150;
+    public AnimationCurve CurrencyByPuntuation;
 }

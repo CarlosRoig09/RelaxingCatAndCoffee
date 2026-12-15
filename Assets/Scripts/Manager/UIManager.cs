@@ -81,6 +81,12 @@ public class UIManager : AbstractSingleton<UIManager>
         GameObject.Find("Puntuation").GetComponent<TMP_Text>().text= puntuation.ToString();
     }
 
+    public void ShowCurrency()
+    {
+        GameObject.Find("CurrencyField").GetComponent<TMP_Text>().text = PlayerPrefs.GetInt("CurrencyObtained").ToString();
+        GameObject.Find("TotalCurrencyField").GetComponent<TMP_Text>().text = PlayerPrefs.GetInt("Currency").ToString();
+    }
+
     public void ModifyEnergyHUD(float energy)
     {
         energy /= 100;
