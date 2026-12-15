@@ -12,11 +12,13 @@ public class SkinSelectionHandle : GameBehaviour
     private GameObject _currentSkin;
     private int skinIndex = 0;
     private List<GameObject> _alreadyInstanceCats = new List<GameObject>();
+    private int _currentCurrency = 0;
     protected override void StartBehaviour()
     {
         skinSelectionPanel.SetActive(false);
         if (catSkins.Count > 0)
             OnSkinSelected(catSkins[0].gameObject);
+        _currentCurrency = PlayerPrefs.GetInt("Currency");
     }
 
     private void OnSkinSelected(GameObject skin)

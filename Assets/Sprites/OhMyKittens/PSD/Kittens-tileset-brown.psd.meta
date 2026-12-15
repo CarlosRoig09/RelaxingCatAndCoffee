@@ -1,0 +1,1170 @@
+fileFormatVersion: 2
+guid: 5a2a9229f86f96d47acdce468255b4c7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -769670674661800798
+    second: Kittens-tileset-brown_0
+  - first:
+      213: 5186251572033916321
+    second: Kittens-tileset-brown_1
+  - first:
+      213: -7144266505626809890
+    second: Kittens-tileset-brown_2
+  - first:
+      213: -361435044361278059
+    second: Kittens-tileset-brown_3
+  - first:
+      213: -2156994182017799344
+    second: Kittens-tileset-brown_4
+  - first:
+      213: 12915824526167327
+    second: Kittens-tileset-brown_5
+  - first:
+      213: 7142205509408819560
+    second: Kittens-tileset-brown_6
+  - first:
+      213: -7659535053177670002
+    second: Kittens-tileset-brown_7
+  - first:
+      213: -7341361495436662525
+    second: Kittens-tileset-brown_8
+  - first:
+      213: 1532008354779777436
+    second: Kittens-tileset-brown_9
+  - first:
+      213: -5302651234228587411
+    second: Kittens-tileset-brown_10
+  - first:
+      213: -2040086860042477441
+    second: Kittens-tileset-brown_11
+  - first:
+      213: -5142974234939592248
+    second: Kittens-tileset-brown_12
+  - first:
+      213: 3654815917240132798
+    second: Kittens-tileset-brown_13
+  - first:
+      213: 7108994061928148604
+    second: Kittens-tileset-brown_14
+  - first:
+      213: -4933895869615801015
+    second: Kittens-tileset-brown_15
+  - first:
+      213: 6262267225565368052
+    second: Kittens-tileset-brown_16
+  - first:
+      213: -5481801634034340300
+    second: Kittens-tileset-brown_17
+  - first:
+      213: 1719374571545815626
+    second: Kittens-tileset-brown_18
+  - first:
+      213: 8448769817439552116
+    second: Kittens-tileset-brown_19
+  - first:
+      213: 709684105657725736
+    second: Kittens-tileset-brown_20
+  - first:
+      213: -9072864945477405296
+    second: Kittens-tileset-brown_21
+  - first:
+      213: -4769415345197762910
+    second: Kittens-tileset-brown_22
+  - first:
+      213: 3137020396137179397
+    second: Kittens-tileset-brown_23
+  - first:
+      213: 8634408088015818740
+    second: Kittens-tileset-brown_24
+  - first:
+      213: -5084805011257589937
+    second: Kittens-tileset-brown_25
+  - first:
+      213: -8629084247295649518
+    second: Kittens-tileset-brown_26
+  - first:
+      213: -1104481394465835082
+    second: Kittens-tileset-brown_27
+  - first:
+      213: 8309042068481830417
+    second: Kittens-tileset-brown_28
+  - first:
+      213: 2677411929668750596
+    second: Kittens-tileset-brown_29
+  - first:
+      213: -5954537592355834957
+    second: Kittens-tileset-brown_30
+  - first:
+      213: -5445970109442882922
+    second: Kittens-tileset-brown_31
+  - first:
+      213: -7689148885735293776
+    second: Kittens-tileset-brown_32
+  - first:
+      213: 8457936889144380234
+    second: Kittens-tileset-brown_33
+  - first:
+      213: 498860137869662707
+    second: Kittens-tileset-brown_34
+  - first:
+      213: 5437515933251767457
+    second: Kittens-tileset-brown_35
+  - first:
+      213: -2418572990371962974
+    second: Kittens-tileset-brown_36
+  - first:
+      213: -1893674497505716597
+    second: Kittens-tileset-brown_37
+  - first:
+      213: -5541446181467484922
+    second: Kittens-tileset-brown_38
+  - first:
+      213: -4726222830319918133
+    second: Kittens-tileset-brown_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_0
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 105
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a48fba69949155f0800000000000000
+      internalID: -769670674661800798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_1
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 105
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad84eaa35449f740800000000000000
+      internalID: 5186251572033916321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_2
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 85
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed9846f07777adc90800000000000000
+      internalID: -7144266505626809890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_3
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 105
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59de77bfdbcebfaf0800000000000000
+      internalID: -361435044361278059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_4
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 105
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05bae3e3831d012e0800000000000000
+      internalID: -2156994182017799344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_5
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 105
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d0ddcbfd2ed2000800000000000000
+      internalID: 12915824526167327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_6
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 85
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869862dd1163e1360800000000000000
+      internalID: 7142205509408819560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_7
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 105
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8631ba737dd3b590800000000000000
+      internalID: -7659535053177670002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_8
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 105
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30964c8bd9e3e1a90800000000000000
+      internalID: -7341361495436662525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_9
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 105
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9944935b79c24510800000000000000
+      internalID: 1532008354779777436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 84
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64b4001cc23966b0800000000000000
+      internalID: -5302651234228587411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_11
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 63
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f70e9344fc720b3e0800000000000000
+      internalID: -2040086860042477441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_12
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 84
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c170759e2c70a8b0800000000000000
+      internalID: -5142974234939592248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_13
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 84
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4aa8276b388b230800000000000000
+      internalID: 3654815917240132798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_14
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 66
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ea69b2f6838a260800000000000000
+      internalID: 7108994061928148604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_15
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 84
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d78c4f8d7478bb0800000000000000
+      internalID: -4933895869615801015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_16
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 66
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe056cdcda08e650800000000000000
+      internalID: 6262267225565368052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_17
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 63
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e2a3a257abce3b0800000000000000
+      internalID: -5481801634034340300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_18
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 63
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ae3dc20127cd710800000000000000
+      internalID: 1719374571545815626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_19
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 63
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472c68da26f004570800000000000000
+      internalID: 8448769817439552116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_20
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 65
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823387c1fed49d900800000000000000
+      internalID: 709684105657725736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_21
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 63
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095b9b5f665b61280800000000000000
+      internalID: -9072864945477405296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_22
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 63
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a6b0335302afcdb0800000000000000
+      internalID: -4769415345197762910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50969ecfd6fe88b20800000000000000
+      internalID: 3137020396137179397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_24
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 42
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff41f3b86493d770800000000000000
+      internalID: 8634408088015818740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_25
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 42
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f7ddf58c42f69b0800000000000000
+      internalID: -5084805011257589937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_26
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 46
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 219160f88955f3880800000000000000
+      internalID: -8629084247295649518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_27
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 45
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b7f5d506081ca0f0800000000000000
+      internalID: -1104481394465835082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_28
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 44
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ee2a3fcb5af4370800000000000000
+      internalID: 8309042068481830417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_29
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 43
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d8c49e6f3182520800000000000000
+      internalID: 2677411929668750596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_30
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 42
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3bbe5bb9b3d5da0800000000000000
+      internalID: -5954537592355834957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_31
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 42
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69203491a070c64b0800000000000000
+      internalID: -5445970109442882922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 21
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc38a8c3d7aa4590800000000000000
+      internalID: -7689148885735293776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_33
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 21
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b8f12e9c0a06570800000000000000
+      internalID: 8457936889144380234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_34
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 21
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9d25ef6ae4ce600800000000000000
+      internalID: 498860137869662707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_35
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 21
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac8ffd9eefe57b40800000000000000
+      internalID: 5437515933251767457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af568deda08f6ed0800000000000000
+      internalID: -2418572990371962974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_37
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 0
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8694ffd31158b5e0800000000000000
+      internalID: -1893674497505716597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_38
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 0
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d8fabce04d813b0800000000000000
+      internalID: -5541446181467484922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kittens-tileset-brown_39
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 0
+        width: 27
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3a07d5065196eb0800000000000000
+      internalID: -4726222830319918133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Kittens-tileset-brown_0: -769670674661800798
+      Kittens-tileset-brown_1: 5186251572033916321
+      Kittens-tileset-brown_10: -5302651234228587411
+      Kittens-tileset-brown_11: -2040086860042477441
+      Kittens-tileset-brown_12: -5142974234939592248
+      Kittens-tileset-brown_13: 3654815917240132798
+      Kittens-tileset-brown_14: 7108994061928148604
+      Kittens-tileset-brown_15: -4933895869615801015
+      Kittens-tileset-brown_16: 6262267225565368052
+      Kittens-tileset-brown_17: -5481801634034340300
+      Kittens-tileset-brown_18: 1719374571545815626
+      Kittens-tileset-brown_19: 8448769817439552116
+      Kittens-tileset-brown_2: -7144266505626809890
+      Kittens-tileset-brown_20: 709684105657725736
+      Kittens-tileset-brown_21: -9072864945477405296
+      Kittens-tileset-brown_22: -4769415345197762910
+      Kittens-tileset-brown_23: 3137020396137179397
+      Kittens-tileset-brown_24: 8634408088015818740
+      Kittens-tileset-brown_25: -5084805011257589937
+      Kittens-tileset-brown_26: -8629084247295649518
+      Kittens-tileset-brown_27: -1104481394465835082
+      Kittens-tileset-brown_28: 8309042068481830417
+      Kittens-tileset-brown_29: 2677411929668750596
+      Kittens-tileset-brown_3: -361435044361278059
+      Kittens-tileset-brown_30: -5954537592355834957
+      Kittens-tileset-brown_31: -5445970109442882922
+      Kittens-tileset-brown_32: -7689148885735293776
+      Kittens-tileset-brown_33: 8457936889144380234
+      Kittens-tileset-brown_34: 498860137869662707
+      Kittens-tileset-brown_35: 5437515933251767457
+      Kittens-tileset-brown_36: -2418572990371962974
+      Kittens-tileset-brown_37: -1893674497505716597
+      Kittens-tileset-brown_38: -5541446181467484922
+      Kittens-tileset-brown_39: -4726222830319918133
+      Kittens-tileset-brown_4: -2156994182017799344
+      Kittens-tileset-brown_5: 12915824526167327
+      Kittens-tileset-brown_6: 7142205509408819560
+      Kittens-tileset-brown_7: -7659535053177670002
+      Kittens-tileset-brown_8: -7341361495436662525
+      Kittens-tileset-brown_9: 1532008354779777436
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

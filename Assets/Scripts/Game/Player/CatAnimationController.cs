@@ -57,4 +57,34 @@ public class CatAnimationController : GameBehaviour
         _anim.SetBool("CalledAttack",false);
         _anim.SetBool("Attack", false);
     }
+
+    public void SetSkinAnimations(AnimationClip idle, AnimationClip lateIdle, AnimationClip rightWalk, AnimationClip leftWalk, AnimationClip Attack)
+    {
+        AnimatorOverrideController aoc = new AnimatorOverrideController(_anim.runtimeAnimatorController);
+        AnimationClipOverrides clipOverrides = new AnimationClipOverrides(aoc.overridesCount);
+        aoc.GetOverrides(clipOverrides);
+        clipOverrides["Idle"] = idle;
+        clipOverrides["LateIdle"] = lateIdle;
+        clipOverrides["LeftRun"] = leftWalk;
+        clipOverrides["RightRun"] = rightWalk;
+        clipOverrides["Attack"] = Attack;
+        aoc.ApplyOverrides(clipOverrides);
+    }
+}
+
+
+public class AnimationClipOverrides : List<KeyValuePair<AnimationClip, AnimationClip>>
+{
+    public AnimationClipOverrides(int capacity) : base(capacity) { }
+
+    public AnimationClip this[string name]
+    {
+        get { return this.Find(x => x.Key.name.Equals(name)).Value; }
+        set
+        {
+            int index = this.FindIndex(x => x.Key.name.Equals(name));
+            if (index != -1)
+                this[index] = new KeyValuePair<AnimationClip, AnimationClip>(this[index].Key, value);
+        }
+    }
 }
