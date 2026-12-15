@@ -1004,11 +1004,7 @@ MonoBehaviour:
   _spawnPoints:
   - {fileID: 1326239635}
   - {fileID: 1699271524}
-  maxSpawnTime: 10.5
-  maxExtraSpeedY: 0.5
-  specialBlossomSpawnRateMod: 15
   specialBlossomPool: {fileID: 11400000, guid: e06753d9ad52bc040a49c66b2d42497a, type: 2}
-  randomTimeDelay: 1.5
 --- !u!1 &221096940
 GameObject:
   m_ObjectHideFlags: 0
@@ -7567,7 +7563,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _type: 2
-  startValue: 150
+  startValue: 0
 --- !u!114 &1566789216 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2070571473246253710, guid: 90c3208193de0b944bea679276b11bff, type: 3}
