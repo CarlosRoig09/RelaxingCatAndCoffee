@@ -16,7 +16,6 @@ public class CatForce : GameBehaviour, IPausable
     private bool _startedTimer;
 
     private Vector3 _intialScale;
-
     public float MaxForce { private get; set ;}
     public delegate void IFinishedTheAttack();
     public event IFinishedTheAttack OnFinishedTheAttack;
@@ -145,7 +144,7 @@ public class CatForce : GameBehaviour, IPausable
 
     private void OnDisable()
     {
-        PauseManager.Instance.UnregisterPausable(this);
+        PauseManager.Instance?.UnregisterPausable(this);
     }
 
     public GameScriptType GameScriptType()

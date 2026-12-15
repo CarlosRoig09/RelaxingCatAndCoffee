@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Interfaces;
 using personalLibrary;
+using TimerSystem;
 
 public class CatBehaivour : GameBehaviour, IHaveTheEvent
 {
@@ -17,11 +18,16 @@ public class CatBehaivour : GameBehaviour, IHaveTheEvent
     private float _reduceSpeedValue;
 
     [Header("CatAnimation")]
-
+    [SerializeField]
+    private float delayRegulateAttack = 0.1f;
+    [SerializeField]
+    private float endMiauAttackAnimTime = 0.4f;
     private CatAnimationController _catAnimCon;
     private SpriteRenderer _catSpriteRenderer;
 
     [Header("CatAttack")]
+    [SerializeField]
+    private float delayBeforeAttack = 0.2f;
     [SerializeField]
     private CatForce _catAttack;
     [SerializeField]
@@ -113,6 +119,12 @@ public class CatBehaivour : GameBehaviour, IHaveTheEvent
     {
         StopMovement();
         _catAnimCon.StartMiauAttack();
+        TimerManager.Instance.CreateTimer(delayBeforeAttack, onTimerComplete: () =>
+        {
+            SpawnExplosion();
+        });
+        TimerManager.Instance.CreateTimer(delayRegulateAttack, onTimerComplete: () => { _catAnimCon.RegulateAttack(); });
+        TimerManager.Instance.CreateTimer(endMiauAttackAnimTime, onTimerComplete: () => { _catAnimCon.EndMiauAttack(); });
         AudioManager.instance.Play("Meow");
     }
 

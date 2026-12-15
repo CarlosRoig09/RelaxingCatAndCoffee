@@ -91,7 +91,7 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
     public void ResumeGameMechanics()
     {
         _isPaused = false;
-        GameObjectLibrary.Instance.InputManager.SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick });
+        GameObjectLibrary.Instance.InputManager.SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
        
         PauseManager.Instance.ResumeOnlyGameMechanics();
     }
@@ -99,7 +99,7 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
     public void ResumeGame(bool desactivateUI = true)
     {
         _isPaused = false;
-        GameObjectLibrary.Instance.InputManager.SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick });
+        GameObjectLibrary.Instance.InputManager.SubscribeEvents(new EnumLibrary.Inputs[] { EnumLibrary.Inputs.OnLeftClick, EnumLibrary.Inputs.OnEscClick, EnumLibrary.Inputs.OnScroll, EnumLibrary.Inputs.OnScrollCancel, EnumLibrary.Inputs.OnEscClick });
         if(desactivateUI)
             UIManager.Instance.ClosePause();
         PauseManager.Instance.ResumeGame();
