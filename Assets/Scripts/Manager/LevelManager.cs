@@ -59,6 +59,8 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
     private IDifficultyData SelectDifficulty()
     {
         string difficultyName = PlayerPrefs.GetString("Difficulty");
+        if (difficultyName == string.Empty)
+            difficultyName = "Normal";
         foreach(var difficulty in difficultyDatas)
         {
             if(difficulty.DifficultyName == difficultyName)

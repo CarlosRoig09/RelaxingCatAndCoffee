@@ -48,13 +48,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4685335144141865670, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
+      propertyPath: m_SkinData
+      value: 
+      objectReference: {fileID: 11400000, guid: 56905d7061ded1c4da95c999d4985cc3, type: 2}
     - target: {fileID: 5463958385777036170, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -5302651234228587411, guid: 5a2a9229f86f96d47acdce468255b4c7, type: 3}
     - target: {fileID: 5651065311744078178, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
       propertyPath: m_Name
-      value: RedCatSkin Variant
+      value: 3-RedCatSkin Variant
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 790073339742906813, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}

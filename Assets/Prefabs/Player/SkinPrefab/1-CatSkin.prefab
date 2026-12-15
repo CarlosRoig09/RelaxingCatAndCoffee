@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 3039763891358424028}
   - component: {fileID: 5463958385777036170}
   - component: {fileID: 790073339742906813}
+  - component: {fileID: 4685335144141865670}
   m_Layer: 0
-  m_Name: CatSkin
+  m_Name: 1-CatSkin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 5651065311744078178}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.17, y: -0.11, z: 0}
-  m_LocalScale: {x: 15.071, y: 15.071, z: 15.071}
+  m_LocalPosition: {x: -16.7, y: -0.11, z: 0}
+  m_LocalScale: {x: 748.87585, y: 748.87585, z: 748.87585}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -76,7 +77,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 477503792, guid: 2a27ca14b13b7b44b83510a3b75efb78, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -110,3 +111,16 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4685335144141865670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5651065311744078178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea79b1bc7ee999d418838dd0ca75c5a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SkinData: {fileID: 11400000, guid: 029217aa09900ea4b97fa91c9198bbef, type: 2}

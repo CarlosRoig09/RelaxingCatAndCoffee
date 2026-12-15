@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b366fb7ad7263479b7ba948cc46d32, type: 3}
+  m_Name: 5-BlackSkinData
+  m_EditorClassIdentifier: 
+  NameCode: Skin_4
+  MoneyRequired: 150
+  IdleAnimation: {fileID: 7400000, guid: 32e32900cd74ca74ab5c03fc210004a6, type: 2}
+  IdleTransitionAnimation: {fileID: 7400000, guid: 4a3d7dcc5a746db4a984766100fee47b, type: 2}
+  LateIdleAnimation: {fileID: 7400000, guid: 9f194d81c6c68ae4f8ea1cea8dfd989a, type: 2}
+  LeftRun: {fileID: 7400000, guid: 7c142a8d7f672bf43a2971776ed6f4ab, type: 2}
+  RightRun: {fileID: 7400000, guid: 1c62c35d95a13c64cb8bffe1a04df84e, type: 2}
+  Attack: {fileID: 7400000, guid: a41fb4772bef9a841ac5acd097abd033, type: 2}

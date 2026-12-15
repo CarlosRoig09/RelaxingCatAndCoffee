@@ -63,12 +63,13 @@ public class CatAnimationController : GameBehaviour
         AnimatorOverrideController aoc = new AnimatorOverrideController(_anim.runtimeAnimatorController);
         AnimationClipOverrides clipOverrides = new AnimationClipOverrides(aoc.overridesCount);
         aoc.GetOverrides(clipOverrides);
-        clipOverrides["Idle"] = idle;
-        clipOverrides["LateIdle"] = lateIdle;
-        clipOverrides["LeftRun"] = leftWalk;
-        clipOverrides["RightRun"] = rightWalk;
-        clipOverrides["Attack"] = Attack;
+        clipOverrides["PinkIdle"] = idle;
+        clipOverrides["PinkLateIdle"] = lateIdle;
+        clipOverrides["PinkRunLeft"] = leftWalk;
+        clipOverrides["PinkRunRight"] = rightWalk;
+        clipOverrides["PinkAttack"] = Attack;
         aoc.ApplyOverrides(clipOverrides);
+        _anim.runtimeAnimatorController = aoc;
     }
 }
 

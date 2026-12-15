@@ -540,7 +540,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 105487761}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 215132505}
+        m_TargetAssemblyTypeName: SkinSelectionHandle, Assembly-CSharp
+        m_MethodName: OnChangeSkin
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: -1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &105487761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -693,14 +705,20 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 215132503}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4e63efcdbbbe9b49bd2b3938d22d644, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _type: 3
   skinSelectionPanel: {fileID: 1284609817}
-  catSkins: []
+  catSkins:
+  - {fileID: 4685335144141865670, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
+  - {fileID: 2321412440848881681, guid: d5710ae44ce5cf448b34233dfb6a696f, type: 3}
+  - {fileID: 5175296138798971084, guid: 045928f8f94ae5047885eee316707365, type: 3}
+  - {fileID: 1844847622244182676, guid: 4b972368a5d5fa848aa4e6d09fe031d5, type: 3}
+  - {fileID: 190501116984345593, guid: cb797e3cc6801d64aaadffb109eb3d92, type: 3}
+  - {fileID: 535062651674282467, guid: c12423e9288272c49bf946daf332d75d, type: 3}
   placeHolder: {fileID: 396363431}
 --- !u!1 &234790813
 GameObject:
@@ -1109,6 +1127,7 @@ MonoBehaviour:
   gameBehaviours:
   - {fileID: 1446174103}
   - {fileID: 563143000}
+  - {fileID: 215132505}
 --- !u!4 &380110865
 Transform:
   m_ObjectHideFlags: 0
@@ -2425,9 +2444,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 563143000}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: HideDifficultyPopUp
+      - m_Target: {fileID: 215132505}
+        m_TargetAssemblyTypeName: SkinSelectionHandle, Assembly-CSharp
+        m_MethodName: OnExitChangeSkinMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2556,7 +2575,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1154503961}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 215132505}
+        m_TargetAssemblyTypeName: SkinSelectionHandle, Assembly-CSharp
+        m_MethodName: OnChangeSkin
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1154503961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4004,7 +4035,7 @@ GameObject:
   - component: {fileID: 1577390005}
   - component: {fileID: 1577390004}
   m_Layer: 5
-  m_Name: Tutorial
+  m_Name: Skins
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4069,14 +4100,14 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 1577390005}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 563143000}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: GameButton
+      - m_Target: {fileID: 215132505}
+        m_TargetAssemblyTypeName: SkinSelectionHandle, Assembly-CSharp
+        m_MethodName: ShowSkinsPopUp
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5639,7 +5670,7 @@ GameObject:
   - component: {fileID: 2127892339}
   - component: {fileID: 2127892338}
   m_Layer: 5
-  m_Name: Tutorial
+  m_Name: Skins
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5684,9 +5715,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Tutorial
-
-'
+  m_text: Skins
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f814c18dd74bcf945ad4885565461933, type: 2}
   m_sharedMaterial: {fileID: 639289729140238656, guid: f814c18dd74bcf945ad4885565461933, type: 2}

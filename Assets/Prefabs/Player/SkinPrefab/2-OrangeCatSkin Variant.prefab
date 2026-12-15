@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &6385981530248603730
+--- !u!1001 &7003932145605581527
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -48,13 +48,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4685335144141865670, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
+      propertyPath: m_SkinData
+      value: 
+      objectReference: {fileID: 11400000, guid: 7762b84204d3f7c428a2fcb8a5e1364e, type: 2}
     - target: {fileID: 5463958385777036170, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 447429555530478841, guid: 0e1d5cc4b84e51949b9977eb5bafb4b9, type: 3}
+      objectReference: {fileID: 548317189, guid: 90b31e370e88e514a99a570272396f61, type: 3}
     - target: {fileID: 5651065311744078178, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
       propertyPath: m_Name
-      value: WhiteCatSkin Variant
+      value: 2-OrangeCatSkin Variant
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 790073339742906813, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
@@ -63,24 +67,24 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5651065311744078178, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8727876786126632789}
+      addedObject: {fileID: 6920284100111183983}
   m_SourcePrefab: {fileID: 100100000, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
---- !u!1 &1653680519782979888 stripped
+--- !u!1 &3413283044827278261 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5651065311744078178, guid: ff11f846c12d7b74fa9f0cef97442e95, type: 3}
-  m_PrefabInstance: {fileID: 6385981530248603730}
+  m_PrefabInstance: {fileID: 7003932145605581527}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &8727876786126632789
+--- !u!95 &6920284100111183983
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1653680519782979888}
+  m_GameObject: {fileID: 3413283044827278261}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 377441902ef87fa4098c0cd8505dfe5a, type: 2}
+  m_Controller: {fileID: 9100000, guid: fbc8f796433b5dc4fa8a7d05639ec554, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

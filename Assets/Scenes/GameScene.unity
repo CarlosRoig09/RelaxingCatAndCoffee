@@ -5619,7 +5619,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _type: 3
   skins:
-  - {fileID: 11400000, guid: 56a0dc8406e6c504492f98531c88e89f, type: 2}
+  - {fileID: 11400000, guid: 029217aa09900ea4b97fa91c9198bbef, type: 2}
+  - {fileID: 11400000, guid: 7762b84204d3f7c428a2fcb8a5e1364e, type: 2}
+  - {fileID: 11400000, guid: 56905d7061ded1c4da95c999d4985cc3, type: 2}
+  - {fileID: 11400000, guid: ef557bc41165dec45824775389b759cd, type: 2}
+  - {fileID: 11400000, guid: ab441bb5123eef144b7a272a96560c92, type: 2}
+  - {fileID: 11400000, guid: fd800467daa805a4fa5e744c11934eb8, type: 2}
 --- !u!1 &1471645823
 GameObject:
   m_ObjectHideFlags: 0

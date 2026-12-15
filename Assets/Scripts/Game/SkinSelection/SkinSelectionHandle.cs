@@ -17,8 +17,32 @@ public class SkinSelectionHandle : GameBehaviour
     {
         skinSelectionPanel.SetActive(false);
         if (catSkins.Count > 0)
-            OnSkinSelected(catSkins[0].gameObject);
+        {
+            string nameCode = PlayerPrefs.GetString("PlayerSkin");
+                OnSkinSelected(nameCode==string.Empty? catSkins[0].gameObject : GetCatByNameCode(nameCode).gameObject);
+            
+        }
         _currentCurrency = PlayerPrefs.GetInt("Currency");
+    }
+
+    public void ShowSkinsPopUp()
+    {
+        skinSelectionPanel.SetActive(true);
+    }
+
+    private SkinGetData GetCatByNameCode(string nameCode)
+    {
+        int catSkinCode = 0;
+        foreach (var cat in catSkins)
+        {
+            if (nameCode == cat.NameCode)
+            {
+                skinIndex = catSkinCode;
+                return cat;
+            }
+            catSkinCode++;
+        }
+        return null;
     }
 
     private void OnSkinSelected(GameObject skin)
@@ -34,8 +58,8 @@ public class SkinSelectionHandle : GameBehaviour
     public void OnChangeSkin(int nextIteration)
     {
         int nextSkinIndex = skinIndex + nextIteration;
-        if(nextSkinIndex>=catSkins.Count||nextSkinIndex<0)
-            return;
+        nextSkinIndex = nextSkinIndex >= catSkins.Count ? 0 : nextSkinIndex;
+        nextSkinIndex = nextSkinIndex<0 ? catSkins.Count -1 : nextSkinIndex;
         skinIndex = nextSkinIndex;
         OnSkinSelected(catSkins[skinIndex].gameObject);
     }
@@ -45,6 +69,6 @@ public class SkinSelectionHandle : GameBehaviour
         skinSelectionPanel.SetActive(false);
         if (_currentSkin == null)
             return;
-        PlayerPrefs.SetString("PlayerSkin", _currentSkin.GetComponent<SkinData>().NameCode);
+        PlayerPrefs.SetString("PlayerSkin", _currentSkin.GetComponent<SkinGetData>().NameCode);
     }
 }
