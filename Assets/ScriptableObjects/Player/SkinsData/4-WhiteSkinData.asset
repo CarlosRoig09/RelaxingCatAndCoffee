@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 4-WhiteSkinData
   m_EditorClassIdentifier: 
   NameCode: Skin_3
-  MoneyRequired: 150
+  MoneyRequired: 250
   IdleAnimation: {fileID: 7400000, guid: 19300eb928bc3924e86aca6711ad7a93, type: 2}
   IdleTransitionAnimation: {fileID: 7400000, guid: c9b24f289f212344b836404ee6b73b61, type: 2}
   LateIdleAnimation: {fileID: 7400000, guid: d9cb0d7408c1301459e81499284c16c8, type: 2}

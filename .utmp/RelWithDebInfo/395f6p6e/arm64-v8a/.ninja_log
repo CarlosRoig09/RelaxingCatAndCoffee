@@ -1,5 +1,5 @@
 # ninja log v5
-0	267	8173937746104999	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	f2619db5ac822978
-268	400	8173937747417638	C:/Users/carlo/Documents/personalProjects/RelaxingCatAndCoffee/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/395f6p6e/obj/arm64-v8a/libswappywrapper.so	ecaa2f35b52968f3
 1	278	8178595189021938	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	f2619db5ac822978
 278	413	8178595190361451	C:/Users/carlo/Documents/personalProjects/RelaxingCatAndCoffee/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/395f6p6e/obj/arm64-v8a/libswappywrapper.so	ecaa2f35b52968f3
+2	351	8191137529164192	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	f2619db5ac822978
+351	586	8191137531498600	C:/Users/carlo/Documents/personalProjects/RelaxingCatAndCoffee/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/395f6p6e/obj/arm64-v8a/libswappywrapper.so	ecaa2f35b52968f3

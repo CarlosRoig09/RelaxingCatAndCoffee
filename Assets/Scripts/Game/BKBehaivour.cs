@@ -45,7 +45,6 @@ public class BKBehaivour : GameBehaviour, IWaitTheEvent, IHaveTheEvent
     {
         if(collision.TryGetComponent(out BlossomBehaivour blossomBehaivour))
         {
-            blossomBehaivour.gameObject.GetComponent<Collider2D>().enabled= false;
             var puntuation = blossomBehaivour.GivePuntuation(EnumLibrary.PunType.Positive);
             SendPuntuation(puntuation);
             _spritecount += puntuation/_normalBlossomPun;
