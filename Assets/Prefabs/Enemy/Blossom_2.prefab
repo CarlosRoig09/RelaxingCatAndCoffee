@@ -103,6 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64bde39cec8dd3e46b142879232cc61d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _type: 2
   _blossomData: {fileID: 11400000, guid: 0b9590e33892c1d4c83a2bb633188834, type: 2}
   pooltype: 0
   _elevation: 0
@@ -168,7 +169,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.027204514, y: 0.00000017881393}
+  m_Offset: {x: -0.030810237, y: -0.052177757}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -178,7 +179,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.054409, y: 1.081412}
+  m_Size: {x: 1.451031, y: 1.5452156}
   m_EdgeRadius: 0
 --- !u!114 &7502102924637522233
 MonoBehaviour:

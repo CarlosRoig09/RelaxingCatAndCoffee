@@ -29,7 +29,6 @@ public class GameManager : AbstractSingleton<GameManager>
     protected override void StartBehaviour()
     {
         base.StartBehaviour();
-        PlayerPrefs.SetString("Difficulty", "Normal");
     }
    
     public void SubscribeEvent(IWaitTheEvent waitTheEvent)

@@ -28,6 +28,7 @@ public class UIManager : AbstractSingleton<UIManager>
             case EnumLibrary.Scene.GameOverScreen:
                 ShowPuntuationGameOver(PlayerPrefs.GetInt("Puntuation"));
                 ShowCurrency();
+                ShowDifficulty();
                 break;
         }
     }   
@@ -86,6 +87,10 @@ public class UIManager : AbstractSingleton<UIManager>
     {
         GameObject.Find("CurrencyField").GetComponent<TMP_Text>().text = PlayerPrefs.GetInt("CurrencyObtained").ToString();
         GameObject.Find("TotalCurrencyField").GetComponent<TMP_Text>().text = PlayerPrefs.GetInt("Currency").ToString();
+    }
+    public void ShowDifficulty()
+    {
+        GameObject.Find("Difficulty").GetComponent<TMP_Text>().text = PlayerPrefs.GetString("Difficulty");
     }
 
     public void ModifyEnergyHUD(float energy)
