@@ -31,6 +31,8 @@ public class CatForce : GameBehaviour, IPausable
     public float MediumStrenght;
     public float BeforeMinStrenght;
     public float MinStrenght;
+    [SerializeField]
+    private AnimationCurve strenghtByDistanceEvaluate;
 
     // Start is called before the first frame update
 
@@ -51,6 +53,9 @@ public class CatForce : GameBehaviour, IPausable
         _startedTimer = false;
         transform.localScale = _intialScale;
         _spriteRenderer.color = _baseColor;
+        Debug.DrawLine(transform.position, Vector2.right * MinVectorDistance, Color.white, 100);
+        Debug.DrawLine(transform.position, Vector2.right * MediumVectorDistance, Color.red, 100);
+        Debug.DrawLine(transform.position, Vector2.right * MaxVectorDistance, Color.black, 100);
     }
 
     protected override void UpdateBehaviour(float deltaTime)
@@ -107,20 +112,22 @@ public class CatForce : GameBehaviour, IPausable
     {
         if (collision.TryGetComponent<BlossomBehaivour>(out var blossomBehaivour))
         {
+            Vector3 direction = blossomBehaivour.transform.position - transform.position;
             blossomBehaivour.StopMovement(WaitBlossomTime);
-            var vectorDistance = Mathf.Sqrt(Mathf.Pow(blossomBehaivour.transform.position.x - transform.position.x, 2) + Mathf.Pow(blossomBehaivour.transform.position.y - transform.position.y, 2));
+            float directionMagnitude = direction.magnitude; /*Mathf.Sqrt(Mathf.Pow(blossomBehaivour.transform.position.x - transform.position.x, 2) + Mathf.Pow(blossomBehaivour.transform.position.y - transform.position.y, 2))*/;
             float potencia;
-            if (vectorDistance < MinVectorDistance)
+            if (directionMagnitude < MinVectorDistance)
                 potencia = MaxStrenght;
-
-            else if (vectorDistance > MinVectorDistance && vectorDistance < MediumVectorDistance)
+            else if (directionMagnitude > MinVectorDistance && directionMagnitude < MediumVectorDistance)
                 potencia = MediumStrenght;
-            else if (vectorDistance > MediumVectorDistance && vectorDistance < MediumVectorDistance)
+            else if (directionMagnitude > MediumVectorDistance && directionMagnitude < MediumVectorDistance)
                 potencia = BeforeMinStrenght;
             else
                 potencia = MinStrenght;
-            
-            var force = (MaxForce / (vectorDistance/potencia)) * new Vector2(blossomBehaivour.transform.position.x - transform.position.x, blossomBehaivour.transform.position.y - transform.position.y);
+            float distanceDifference = Mathf.Clamp(directionMagnitude, MinVectorDistance, MaxVectorDistance);
+            float distanceEvaluate = strenghtByDistanceEvaluate.Evaluate(distanceDifference);
+            Vector3 directionNormalized = direction.normalized; 
+            var force = MaxForce * distanceEvaluate * directionNormalized;
             blossomBehaivour.Rb2D.AddForce(force);
             blossomBehaivour.ChangeLayersCoroutine();
         }
