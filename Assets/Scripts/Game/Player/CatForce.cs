@@ -53,9 +53,6 @@ public class CatForce : GameBehaviour, IPausable
         _startedTimer = false;
         transform.localScale = _intialScale;
         _spriteRenderer.color = _baseColor;
-        Debug.DrawLine(transform.position, Vector2.right * MinVectorDistance, Color.white, 100);
-        Debug.DrawLine(transform.position, Vector2.right * MediumVectorDistance, Color.red, 100);
-        Debug.DrawLine(transform.position, Vector2.right * MaxVectorDistance, Color.black, 100);
     }
 
     protected override void UpdateBehaviour(float deltaTime)

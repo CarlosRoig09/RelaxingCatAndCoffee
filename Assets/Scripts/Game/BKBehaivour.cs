@@ -40,6 +40,7 @@ public class BKBehaivour : GameBehaviour, IWaitTheEvent, IHaveTheEvent
         _spritecount = 0;
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _obtainCofee = LevelManager.Instance.CurrentDifficulty.GetMaxBlossomQuantityForCoffee();
+        UIManager.Instance.CountCofee(_id, cofeeCount, _obtainCofee);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -71,13 +72,13 @@ public class BKBehaivour : GameBehaviour, IWaitTheEvent, IHaveTheEvent
 
     private void CountCofee(int puntuation)
     {
-        if(countCofee)
+        cofeeCount += puntuation/_normalBlossomPun;
+
+        if (cofeeCount >= _obtainCofee)
         {
-            cofeeCount += puntuation/_normalBlossomPun;
-            if(cofeeCount>_obtainCofee)
-                cofeeCount=_obtainCofee;
-            UIManager.Instance.CountCofee(_id, cofeeCount, _obtainCofee);
+            cofeeCount = countCofee ? _obtainCofee : _obtainCofee-1;
         }
+        UIManager.Instance.CountCofee(_id, cofeeCount, _obtainCofee);
     }
 
     private void SendCofee()
