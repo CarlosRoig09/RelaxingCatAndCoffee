@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: 
   BlossomGameObject: {fileID: 1025281957774736207, guid: ec33e4aa97407b14983cacee2bd82aa3, type: 3}
-  PositivePuntuation: 10
+  PositivePuntuation: 15
   NegativePuntuation: -6
   EnergyLose: -20
   BaseMaxSppeedY: 0

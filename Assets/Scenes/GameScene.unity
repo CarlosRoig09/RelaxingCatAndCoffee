@@ -1304,7 +1304,7 @@ GameObject:
   - component: {fileID: 391506833}
   - component: {fileID: 391506832}
   m_Layer: 5
-  m_Name: ReturnToMenu
+  m_Name: EndGame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -26,6 +26,7 @@ public class SkinSelectionHandle : GameBehaviour
     protected override void StartBehaviour()
     {
         skinSelectionPanel.SetActive(false);
+        _currentCurrency = PlayerPrefs.GetInt("Currency");
         if (catSkins.Count > 0)
         {
             foreach (var cat in catSkins)
@@ -44,7 +45,6 @@ public class SkinSelectionHandle : GameBehaviour
             string nameCode = PlayerPrefs.GetString("PlayerSkin");
                 OnSkinSelected(nameCode==string.Empty? catSkins[0].gameObject : GetCatByNameCode(nameCode).gameObject);            
         }
-        _currentCurrency = PlayerPrefs.GetInt("Currency");
         currentCurrencyTxt.text = TXT_OWN_CURRENCY + " " + _currentCurrency;
     }
 
