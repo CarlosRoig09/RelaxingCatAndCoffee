@@ -76,6 +76,7 @@ public class GameManager : AbstractSingleton<GameManager>
         switch (escena)
         {
             case EnumLibrary.Scene.GameScreen:
+                PlayerPrefs.SetString("Difficulty",difficulty);
                 AudioManager.instance.Stop("MenuTheme");
                 AudioManager.instance.Play("Theme");
                 SceneManager.LoadScene("GameScene");

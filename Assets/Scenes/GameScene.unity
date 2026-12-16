@@ -1374,9 +1374,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1937810442712957929}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: MenuButton
+      - m_Target: {fileID: 1218311058}
+        m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
+        m_MethodName: CallGameOver
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6796,7 +6796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _type: 2
-  startValue: 1000
+  startValue: 0
 --- !u!114 &1566789216 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2070571473246253710, guid: 90c3208193de0b944bea679276b11bff, type: 3}
@@ -8473,9 +8473,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Menu
-
-'
+  m_text: End Game
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f814c18dd74bcf945ad4885565461933, type: 2}
   m_sharedMaterial: {fileID: 639289729140238656, guid: f814c18dd74bcf945ad4885565461933, type: 2}

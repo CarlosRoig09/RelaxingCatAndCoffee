@@ -158,7 +158,9 @@ public class LevelManager : AbstractSingleton<LevelManager>, IWaitTheEvent
         float energyToMaxEnergyeToEvaluate = (float)_enC.Value/(float)_enC.StartValue;
         float energyInfluence = _energyDifficultDecrease.Evaluate(energyToMaxEnergyeToEvaluate);
         float puntuationToMaxPuntuationToEvaluate = (float)_punC.Value/(float)_maxPuntuationReference;
-        float puntuationAndEnergyDifficultyInfluence = _puntuationCurve.Evaluate(puntuationToMaxPuntuationToEvaluate) * energyInfluence;
+        float puntuationDifficultyInfluence = _puntuationCurve.Evaluate(puntuationToMaxPuntuationToEvaluate);
+        float puntuationAndEnergyDifficultyInfluence = puntuationDifficultyInfluence / energyInfluence;
+        puntuationAndEnergyDifficultyInfluence = Mathf.Clamp(puntuationAndEnergyDifficultyInfluence, 0, 1.2f);
         return puntuationAndEnergyDifficultyInfluence;
     }
 
@@ -214,12 +216,12 @@ public class DifficultyData: IDifficultyData
     public string DifficultyName => difficultySettings.DifficultyName;
     public float GetBlossomExtraSpeedUpByPercentage(float blossomSpeedY)
     {
-        return blossomSpeedY - (blossomSpeedY * (difficultySettings.MaxExtraSpeedUpPercentage % 100));
+        return blossomSpeedY + (blossomSpeedY * (difficultySettings.MaxExtraSpeedUpPercentage/100));
     }
 
     public float GetBlossomExtrStartSpeedByPercentage(float blossomSpeedY)
     {
-       return blossomSpeedY - (blossomSpeedY * (difficultySettings.ExtraPercentageStartSpeedUp % 100));
+       return blossomSpeedY + (blossomSpeedY * (difficultySettings.ExtraPercentageStartSpeedUp/100));
     }
 
     public float GetBlossomRandomSpawnTimeDelay()

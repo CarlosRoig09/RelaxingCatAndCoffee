@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 2-OrangeSkinData
   m_EditorClassIdentifier: 
   NameCode: Skin_1
-  MoneyRequired: 25
+  MoneyRequired: 35
   IdleAnimation: {fileID: 7400000, guid: 5ad02de61f3c42b4591ad3d5f8e1b4d4, type: 2}
   IdleTransitionAnimation: {fileID: 7400000, guid: 1594f67cf533fe94182946731ccf19d8, type: 2}
   LateIdleAnimation: {fileID: 7400000, guid: 5dcb526048009244fb3df689fdbdc622, type: 2}

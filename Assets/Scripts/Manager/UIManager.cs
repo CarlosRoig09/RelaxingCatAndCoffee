@@ -27,6 +27,7 @@ public class UIManager : AbstractSingleton<UIManager>
                 break;
             case EnumLibrary.Scene.GameOverScreen:
                 ShowPuntuationGameOver(PlayerPrefs.GetInt("Puntuation"));
+                ShowCurrency();
                 break;
         }
     }   

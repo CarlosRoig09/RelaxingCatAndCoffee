@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5c4e0a17f9ba5149b2f44e08d7bdcad, type: 3}
-  m_Name: NormalDifficultySettings
+  m_Name: 2-NormalDifficultySettings
   m_EditorClassIdentifier: 
   DifficultyName: Normal
   totalPlayerEnergy: 100
-  maxPuntuationReference: 1000
+  maxPuntuationReference: 1200
   PuntuationCurve:
     serializedVersion: 2
     m_Curve:
@@ -37,59 +37,23 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 1
     - serializedVersion: 3
-      time: 0.12387638
+      time: 0.25
       value: 0.9
-      inSlope: -3.8892906
-      outSlope: -3.8892906
+      inSlope: -0.12181728
+      outSlope: -0.12181728
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 1
     - serializedVersion: 3
-      time: 0.15
-      value: 0.7481537
-      inSlope: -0.8671315
-      outSlope: -0.8671315
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.34951475
-      outWeight: 0.8770226
-    - serializedVersion: 3
-      time: 0.25
-      value: 0.72
-      inSlope: -0.4392224
-      outSlope: -0.4392224
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.92646295
-    - serializedVersion: 3
-      time: 0.3
-      value: 0.7
-      inSlope: -0.7633201
-      outSlope: -0.7633201
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.77185875
-    - serializedVersion: 3
       time: 0.35
-      value: 0.65
+      value: 0.75
       inSlope: -1.7210181
       outSlope: -1.7210181
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.7991896
-    - serializedVersion: 3
-      time: 0.6
-      value: 0.5
-      inSlope: -0.14026003
-      outSlope: -0.14026003
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.45833337
     - serializedVersion: 3
       time: 0.7892826
       value: 0.39006653
@@ -116,16 +80,16 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.5
-      inSlope: 0.3333334
-      outSlope: 0.3333334
+      value: 0.2
+      inSlope: 1
+      outSlope: 1
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.3
-      value: 0.6
+      value: 0.5
       inSlope: 0.862381
       outSlope: 0.862381
       tangentMode: 0
@@ -133,8 +97,8 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.40256593
     - serializedVersion: 3
-      time: 0.5
-      value: 0.8
+      time: 0.500001
+      value: 0.7
       inSlope: 0.95758367
       outSlope: 0.95758367
       tangentMode: 0
@@ -156,9 +120,9 @@ MonoBehaviour:
   MaxSpawnTime: 10.5
   RandomTimeDelay: 1.5
   ExtraPercentageStartSpeedUp: 0
-  MaxExtraSpeedUpPercentage: 15
+  MaxExtraSpeedUpPercentage: 10
   SpecialBlossomSpawnRateMod: 15
-  MaxBlossomQuantityForCoffee: 5
+  MaxBlossomQuantityForCoffee: 3
   HealthRecover: 25
   MaxCurrencyReference: 150
   CurrencyByPuntuation:
